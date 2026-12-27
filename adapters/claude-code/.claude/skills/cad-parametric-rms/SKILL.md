@@ -15,7 +15,7 @@ Token rule: **read ONLY the single reference matching the task or subsystem.** D
 ## Workflow
 
 1. **Capability Discovery & Safety:** Read `core/contracts/mcp-backend-contract.md` only if backend is unfamiliar. Enable path sandboxing (`--allow-path`) and strict params (`--param-check strict` on SolidCraft). Verify Fusion 360 build ≥ `2703.1.20` before writes.
-2. **Load Parameters:** Create named parameters from `parameters.json` first. Hardcoded feature coordinates are forbidden for driving dimensions.
+2. **Load Parameters & Checks First:** Create named parameters from `parameters.json` first and write down expected numeric checks (`bbox`, volume, key distances) before building. Hardcoded feature coordinates are forbidden for driving dimensions.
 3. **Top-Down Skeleton & 6-Group RMS Tree:** Order every part timeline:
    `Ref` → `Construction` → `Core` → `Detail` *(attach to Ref/Core only!)* → `Modify` → `Quarantine` *(fillets/chamfers last; never parent features!)*.
 4. **Surgical Editing & Rollback:** Wrap risky booleans/fillets in atomic `batch` transactions with rollback. Edit parameters/timeline instead of delete-and-recreate.
@@ -37,6 +37,7 @@ Token rule: **read ONLY the single reference matching the task or subsystem.** D
 
 - `python3 core/scripts/verify/verify_brep_ocp.py <part.step>` — B-Rep oracle (reports `NOT_INSTALLED` cleanly if OCP is absent).
 - `python3 core/scripts/verify/check_mesh.py <part.stl>` — stdlib STL geometry & manifold fallback.
+- `python3 core/scripts/verify/inspect_step_tree.py <asm.step>` — kernel-free STEP assembly/unit/schema scanner.
 - `python3 core/scripts/verify/audit_param_rebuild.py --help` — `±10%` parametric rebuild stress test interface.
 
 ## Validity Bounds

@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "hooks"))
 import ashby_select  # noqa: E402
 import audit_drawing_gps  # noqa: E402
 import check_mesh  # noqa: E402
+import inspect_step_tree  # noqa: E402
 import iso286_fits  # noqa: E402
 import pre_cad_gate  # noqa: E402
 import stop_claim_gate  # noqa: E402
@@ -133,6 +134,32 @@ class TestCalculationsAndOracles(unittest.TestCase):
             (d / "verification-report.md").write_text("- **Final Verdict:** `PASS`\n", encoding="utf-8")
             code_stop_pass, _ = stop_claim_gate.check_completion(d)
             self.assertEqual(code_stop_pass, 0)
+
+    def test_inspect_step_tree(self) -> None:
+        sample = """ISO-10303-21;
+HEADER;
+FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF'));
+ENDSEC;
+DATA;
+#1 = ( LENGTH_UNIT() NAMED_UNIT(*) SI_UNIT(.MILLI.,.METRE.) );
+#10 = PRODUCT('ASM','TopAssembly','',(#99));
+#11 = PRODUCT('BRK','Bracket','',(#99));
+#20 = PRODUCT_DEFINITION_FORMATION('','',#10);
+#21 = PRODUCT_DEFINITION_FORMATION('','',#11);
+#30 = PRODUCT_DEFINITION('design','',#20,#98);
+#31 = PRODUCT_DEFINITION('design','',#21,#98);
+#40 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('u1','b1','',#30,#31,$);
+#41 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('u2','b2','',#30,#31,$);
+ENDSEC;
+END-ISO-10303-21;
+"""
+        res = inspect_step_tree.inspect_step_text(sample)
+        self.assertEqual(res["status"], "OK")
+        self.assertEqual(res["length_unit"], "mm")
+        self.assertEqual(res["unique_products"], 2)
+        self.assertEqual(res["assembly_occurrences"], 2)
+        self.assertEqual(res["estimated_max_depth"], 1)
+        self.assertIn("AP242", res["schema"])
 
     def test_validate_skill_cli(self) -> None:
         proc = subprocess.run([sys.executable, str(ROOT / "core" / "scripts" / "release" / "validate_skill.py")], capture_output=True, text=True)

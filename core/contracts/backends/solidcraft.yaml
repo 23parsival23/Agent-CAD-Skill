@@ -7,19 +7,32 @@ cli_flags:
   sandbox_path: "--allow-path <project_dir>"
   headless: "--headless --structured"
   bridged: "--connect 127.0.0.1:7878"
+  all_tools: "--all-tools"
 native_format: ".sc"
+default_core_tools:
+  - find_commands
+  - call_command
+  - batch
+  - inspect_design
+  - measure
+  - body_topology
+  - screenshot
+  - pending
+  - skill_reference
 capabilities:
-  session.lifecycle: [new_design, open, save, undo, redo, batch]
-  params.manage: [set_parameter, list_commands, describe_command]
-  datum.sketch: [execute]
-  solid.feature: [execute, batch]
-  topology.query: [body_topology, "execute:view.pick"]
-  assembly.joint: [execute, inspect_design]
+  session.lifecycle: ["call_command:file.new", "call_command:doc.open", "call_command:file.save", batch, undo, redo]
+  params.manage: [find_commands, call_command, skill_reference]
+  datum.sketch: [call_command]
+  solid.feature: [call_command, batch]
+  topology.query: [body_topology, "call_command:view.pick"]
+  assembly.joint: [call_command, inspect_design]
   measure.inspect: [measure, inspect_design]
-  render.visual: [screenshot, "execute:render.preflight", "execute:render.start", "execute:render.status", "execute:render.export"]
-  drawing.export: [export]
+  render.visual: [screenshot, "call_command:render.preflight", "call_command:render.start", "call_command:render.status", "call_command:render.export"]
+  drawing.export: ["call_command:file.export"]
 notes:
-  - "SolidCraft evolves rapidly; always run list_commands / describe_command at session start."
+  - "Default MCP mode exposes core tools (find_commands, call_command, batch, inspect_design, measure, body_topology, screenshot, pending, skill_reference). Legacy servers or --all-tools expose list_commands/describe_command/execute/new_design/open/save/export."
+  - "Token rule: never request unfiltered command catalogs or full topology dumps; query targeted commands via find_commands."
   - "Wrap risky fillets/booleans in atomic batch calls with rollback enabled."
+  - "Watch common traps: silent missed cuts that still return success, XZ sketch plane axis orientation, and edge picks snapping to nearest edge."
   - "Pre-1.0 limitations: no native FEM/CAM; some drawing symbols (surface texture, weld, parts list) may be planned — fall back to SVG/DXF post-processing or FreeCAD TechDraw."
   - "Use STEP AP242 as the durable interchange/archive format alongside native .sc."

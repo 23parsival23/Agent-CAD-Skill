@@ -14,7 +14,7 @@ Token-Regel: **Öffne NUR die einzelne Referenzdatei für die aktuelle Aufgabe.*
 ## Ablauf
 
 1. **Capability Discovery & Sicherheit:** `--allow-path` und `--param-check strict` (SolidCraft); Fusion-360-Build `≥ 2703.1.20` prüfen.
-2. **Parameter zuerst:** Alle treibenden Maße aus `parameters.json` anlegen.
+2. **Parameter & Soll-Checks zuerst:** Treibende Maße aus `parameters.json` anlegen und erwartete Prüfwerte (`bbox`, Volumen, Schlüsselmaße) *vor* dem Bauen festhalten.
 3. **6-Gruppen-RMS-Baum:** `Ref` → `Construction` → `Core` → `Detail` *(nur an Ref/Core!)* → `Modify` → `Quarantine` *(Fasen/Verrundungen zuletzt, nie Eltern-Feature!)*.
 4. **Atomares Batching & Rollback:** Riskante Booleans/Fillets in `batch`-Transaktionen kapseln.
 5. **Pflicht-Endprüfung:** B-Rep-/Mesh-Check, `±10-%`-Rebuild-Test, Einheiten-/BBox-Check und Multi-View- + Schnittprüfung.

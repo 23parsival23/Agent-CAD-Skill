@@ -1,18 +1,22 @@
 # SolidCraft MCP Operating Patterns
 
-SolidCraft evolves rapidly (pre-1.0); **always run `list_commands` / `describe_command` once at session start** instead of relying on memorized argument schemas.
+SolidCraft evolves rapidly (pre-1.0). Default `solidcraft-cli mcp` exposes **core tools**:
+`find_commands`, `call_command`, `batch`, `inspect_design`, `measure`, `body_topology`, `screenshot`, `pending`, and `skill_reference` (`--all-tools` or older servers expose `list_commands`, `describe_command`, `execute`, `new_design`, `open`, `save`, `export`).
 
 ## Required Launch / Safety Flags
 
 - Enable `--param-check strict` to reject typoed parameter keys before mutating geometry.
 - Restrict filesystem access via `--allow-path <project_dir>`.
-- Modes: **stdio** (default), **bridged** (`--connect 127.0.0.1:7878` for live UI), **headless** (`--headless --structured` for CI/batch), **Streamable HTTP** (loopback + token only).
+- Modes: **stdio** (default), **bridged** (`--connect 127.0.0.1:7878`), **headless** (`--headless --structured`), **Streamable HTTP** (loopback + token only).
 
-## Modeling & Verification Patterns
+## Token-Lean Modeling & Verification Loop
 
-1. **Parameters First:** Define all driving dimensions from `parameters.json` via `set_parameter` before sketching.
-2. **Atomic `batch` with Rollback:** Wrap multi-step features and especially volatile booleans/fillets in `batch` calls with rollback enabled so a failure leaves the timeline clean.
-3. **Deterministic Selection:** Use ray-casting (`execute:view.pick` with origin/direction) instead of guessed face/edge indices.
-4. **Measure & Inspect:** Call `measure` (volume, surface area, COM, bbox, topology counts) + `inspect_design` + `screenshot` or async `render.preflight → render.start → render.status → render.export`.
-5. **Pre-1.0 Limits:** Export durable archive copies as **`STEP AP242`** alongside native `.sc`. Route unsupported native FEM/CAM or planned drawing annotations (surface texture, weld, parts list) to external OSS tools (Gmsh/CalculiX, SVG/DXF post-processing, FreeCAD TechDraw).
-6. **Slicer-Ready Export:** Use `3MF` (supports color and `lay_on_print_faces: true`) as preferred 3D-print output.
+1. **Checks Before Build:** Write expected numeric checks first (`bbox`, `volume`, hole spacing/counts) → plan part as numbers → build → `measure` → fix → repeat.
+2. **Avoid Huge Replies:** Never request unfiltered command catalogs or full topology dumps; use targeted `find_commands` queries.
+3. **Parameters First & Atomic `batch`:** Define driving parameters before sketching. Wrap risky booleans/fillets in atomic `batch` calls with rollback enabled.
+4. **Deterministic Selection:** Use ray-casting (`call_command:view.pick` with origin/direction) instead of guessed face/edge indices.
+5. **Known Traps to Check Explicitly:**
+   - **Silent missed cuts** that still report success — verify volume delta after every cut!
+   - **Sketch axis orientation** on the `XZ` plane.
+   - **Edge picks** snapping to the nearest unintended edge (confirm via `measure` / screenshot).
+6. **Pre-1.0 Limits & Export:** Archive **`STEP AP242`** alongside native `.sc`. Export `3MF` (`lay_on_print_faces: true`) for 3D printing. Route missing native FEM/CAM or planned drawing annotations externally.

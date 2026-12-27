@@ -149,7 +149,12 @@ See [`TEST_MATRIX.md`](./TEST_MATRIX.md) for the exact verification status, [`SE
 - **Claude Code:** Copy `adapters/claude-code/.claude/skills/` to `~/.claude/skills/` (or project `.claude/skills/`), or register via `.claude-plugin/marketplace.json`. Optional hooks: `adapters/claude-code/.claude/settings.example.json`.
 - **OpenAI Codex / Cursor / GitHub Copilot:** Copy `adapters/<agent>/` skill folders into `.agents/skills/` (or `.github/skills/` for Copilot).
 - **Google Antigravity / Gemini CLI:**
-  - *Recommended — single toggleable plugin card (syncs across Remote VMs):*
+  - *Direct from GitHub (CLI):*
+    ```bash
+    agy plugin install https://github.com/23parsival23/Agent-CAD-Skill
+    ```
+    *(Clones the current snapshot using root [`plugin.json`](./plugin.json); re-run after new releases to update.)*
+  - *Recommended for Remote VMs — single toggleable plugin card:*
     ```bash
     python3 scripts/build_release.py --version v0.2.0 --target antigravity-plugin --out-dir dist
     ```

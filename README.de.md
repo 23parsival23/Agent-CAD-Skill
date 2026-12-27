@@ -28,6 +28,14 @@
 
 ## Installation als Antigravity-Plug-in (1 Karte für alle Remote-VMs)
 
+Direkt aus dem GitHub-Repo (CLI, nutzt `plugin.json` im Repo-Root; bei neuen Releases erneut ausführen):
+
+```bash
+agy plugin install https://github.com/23parsival23/Agent-CAD-Skill
+```
+
+Oder als selbstständiges Plug-in-ZIP für den Upload in der UI:
+
 ```bash
 python3 scripts/build_release.py --version v0.2.0 --target antigravity-plugin --out-dir dist
 ```

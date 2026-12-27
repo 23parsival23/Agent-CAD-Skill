@@ -1,0 +1,35 @@
+name: CAD Integration & Evals
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  integration-and-evals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run trigger evaluation suite (56 cases)
+        run: python3 evals/run_evals.py
+
+      - name: Audit worked LB-40-HT drawing specification (ISO-GPS 2026)
+        run: python3 core/scripts/verify/audit_drawing_gps.py examples/03-bearing-housing-lb40ht/drawing-spec.md
+
+      - name: Probe optional CAD/FEM backends (report NOT_INSTALLED honestly)
+        run: |
+          python3 core/scripts/verify/verify_brep_ocp.py --probe || true
+          python3 core/scripts/verify/audit_param_rebuild.py --probe || true
+          python3 core/scripts/sim/gmsh_mesh.py --probe || true
+          python3 core/scripts/sim/run_calculix.py --probe || true
+          python3 core/scripts/sim/openfoam_case.py --probe || true

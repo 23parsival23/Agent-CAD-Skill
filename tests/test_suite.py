@@ -16,7 +16,9 @@ sys.path.insert(0, str(ROOT / "hooks"))
 
 import ashby_select  # noqa: E402
 import audit_drawing_gps  # noqa: E402
+import buckling_check  # noqa: E402
 import check_mesh  # noqa: E402
+import din743_shaft  # noqa: E402
 import fkm_linear  # noqa: E402
 import inspect_step_tree  # noqa: E402
 import iso281_bearing  # noqa: E402
@@ -26,6 +28,7 @@ import stop_claim_gate  # noqa: E402
 import thermo_fluids  # noqa: E402
 import tolerance_stackup  # noqa: E402
 import vdi2230_bolt  # noqa: E402
+import weld_throat_calc  # noqa: E402
 
 
 def _write_unit_cube_ascii_stl(path: pathlib.Path, size: float = 10.0) -> None:
@@ -229,6 +232,36 @@ END-ISO-10303-21;
         finned_forced = thermo_fluids.solve_surface_temp(Q_W=49.0, area_m2=0.115, T_amb_C=30.0, emissivity=0.85, air_vel_ms=1.0)
         self.assertEqual(finned_forced["status"], "PASS")
         self.assertLess(finned_forced["T_surface_C"], 65.0)
+
+    def test_buckling_euler_and_tetmajer(self) -> None:
+        # Slender rod (L=1000, d=20 mm): Euler regime, low F_crit
+        import math
+        d = 20.0
+        A = math.pi * (d ** 2) / 4.0
+        Imin = math.pi * (d ** 4) / 64.0
+        res_fail = buckling_check.check_buckling(force_N=10000, length_mm=1000, area_mm2=A, I_min_mm4=Imin, end_condition="pinned-pinned", safety_factor=3.0)
+        self.assertEqual(res_fail["status"], "FAIL")
+        self.assertIn("euler", res_fail["method"])
+
+        res_ok = buckling_check.check_buckling(force_N=5000, length_mm=400, area_mm2=A, I_min_mm4=Imin, end_condition="fixed-fixed", safety_factor=3.0)
+        self.assertEqual(res_ok["status"], "PASS")
+
+    def test_din743_shaft_screening(self) -> None:
+        ok = din743_shaft.calc_shaft(d_outer_mm=40.0, M_b_a_Nm=120.0, M_t_m_Nm=80.0, M_t_a_Nm=20.0)
+        self.assertEqual(ok["status"], "PASS")
+        self.assertGreater(ok["S_D_fatigue"], 1.2)
+        self.assertGreater(ok["S_S_static"], 1.2)
+
+        fail = din743_shaft.calc_shaft(d_outer_mm=20.0, M_b_a_Nm=300.0, M_t_m_Nm=200.0, M_t_a_Nm=100.0)
+        self.assertEqual(fail["status"], "FAIL")
+
+    def test_weld_throat_calc(self) -> None:
+        ok = weld_throat_calc.calc_fillet_weld(force_N=20000, throat_a_mm=4.0, length_mm=100.0, weld_count=2, material="S355", iso5817_class="C")
+        self.assertEqual(ok["status"], "PASS")
+        self.assertLessEqual(ok["utilization"], 1.0)
+
+        fail = weld_throat_calc.calc_fillet_weld(force_N=120000, throat_a_mm=3.0, length_mm=50.0, weld_count=1, material="S235")
+        self.assertEqual(fail["status"], "FAIL")
 
     def test_validate_skill_cli(self) -> None:
         proc = subprocess.run([sys.executable, str(ROOT / "core" / "scripts" / "release" / "validate_skill.py")], capture_output=True, text=True)

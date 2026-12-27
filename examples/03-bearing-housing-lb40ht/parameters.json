@@ -1,0 +1,29 @@
+{
+  "object_name": "pump bearing housing",
+  "material": "EN-GJS-400-15",
+  "bearing": "6308 (40x90x23 mm)",
+  "parameters_mm": {
+    "H_axis": 112.0,
+    "D_bore": 90.0,
+    "B_bearing": 23.0,
+    "t_base": 22.0,
+    "L_base": 180.0,
+    "W_base": 96.0,
+    "pitch_x": 140.0,
+    "pitch_z": 64.0,
+    "t_wall": 14.0,
+    "n_fins": 8,
+    "fin_height": 16.0,
+    "fin_thick": 6.0,
+    "draft_ext_deg": 2.0,
+    "R_cast": 10.0,
+    "D_seal_bore": 62.0,
+    "groove_span_Lg": 26.05
+  },
+  "fasteners": {
+    "thread": "M10",
+    "property_class": "10.9",
+    "count": 4,
+    "washer": "DIN EN ISO 7090 10-300HV (dw=18.0 mm)"
+  }
+}

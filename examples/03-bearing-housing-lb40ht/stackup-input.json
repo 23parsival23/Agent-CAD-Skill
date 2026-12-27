@@ -1,0 +1,8 @@
+{
+  "target_min": 0.0,
+  "chain": [
+    {"name": "groove_span_Lg", "sign": 1, "nominal": 26.050, "upper": 0.030, "lower": -0.030},
+    {"name": "bearing_width_B_6308", "sign": -1, "nominal": 23.000, "upper": 0.000, "lower": -0.120},
+    {"name": "retaining_ring_DIN472_s", "sign": -1, "nominal": 3.000, "upper": 0.000, "lower": -0.080}
+  ]
+}

@@ -11,12 +11,14 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "core" / "scripts" / "calc"))
+sys.path.insert(0, str(ROOT / "core" / "scripts" / "release"))
 sys.path.insert(0, str(ROOT / "core" / "scripts" / "verify"))
 sys.path.insert(0, str(ROOT / "hooks"))
 
 import ashby_select  # noqa: E402
 import audit_drawing_gps  # noqa: E402
 import buckling_check  # noqa: E402
+import build_bom  # noqa: E402
 import check_mesh  # noqa: E402
 import din743_shaft  # noqa: E402
 import fkm_linear  # noqa: E402
@@ -263,12 +265,34 @@ END-ISO-10303-21;
         fail = weld_throat_calc.calc_fillet_weld(force_N=120000, throat_a_mm=3.0, length_mm=50.0, weld_count=1, material="S235")
         self.assertEqual(fail["status"], "FAIL")
 
+    def test_build_bom_no_invented_prices(self) -> None:
+        spec = {
+            "object_name": "test assembly",
+            "batch_size": 50,
+            "currency": "EUR",
+            "items": [
+                {"name": "housing", "category": "make", "qty": 1, "material": "EN-GJS-400-15", "unit_mass_kg": 4.2, "cost_band": "MEDIUM", "unit_cost": None, "sourcing_tier": "multi_source_jobshop", "lead_time_risk": "MEDIUM"},
+                {"name": "servo motor", "category": "buy", "qty": 1, "material": "assembly", "unit_mass_kg": 2.1, "cost_band": "HIGH", "unit_cost": 350.0, "sourcing_tier": "specialized_single_source", "lead_time_risk": "HIGH"},
+                {"name": "M10 bolt", "category": "standard", "qty": 4, "material": "10.9", "unit_mass_kg": 0.03, "cost_band": "LOW", "unit_cost": 0.5, "sourcing_tier": "standard_catalog", "lead_time_risk": "LOW"},
+            ],
+        }
+        summary, csv_text, md_text = build_bom.rollup_bom(spec)
+        self.assertEqual(summary["status"], "OK")
+        self.assertEqual(summary["total_qty"], 6)
+        self.assertAlmostEqual(summary["total_mass_kg"], 6.42, places=2)
+        self.assertEqual(summary["priced_lines"], 2)
+        self.assertEqual(summary["unpriced_lines"], 1)
+        self.assertAlmostEqual(summary["priced_subtotal_per_unit"], 352.0, places=2)
+        self.assertEqual(len(summary["high_sourcing_risks"]), 1)
+        self.assertIn("housing", csv_text)
+        self.assertIn("High Sourcing", md_text)
+
     def test_validate_skill_cli(self) -> None:
         proc = subprocess.run([sys.executable, str(ROOT / "core" / "scripts" / "release" / "validate_skill.py")], capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         data = json.loads(proc.stdout)
         self.assertEqual(data["status"], "PASS")
-        self.assertEqual(data["skill_count"], 7)
+        self.assertEqual(data["skill_count"], 9)
 
 
 if __name__ == "__main__":

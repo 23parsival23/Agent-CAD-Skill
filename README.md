@@ -148,7 +148,14 @@ See [`TEST_MATRIX.md`](./TEST_MATRIX.md) for the exact verification status, [`SE
 - **`npx skills` (universal):** `npx skills add 23parsival23/Agent-CAD-Skill`
 - **Claude Code:** Copy `adapters/claude-code/.claude/skills/` to `~/.claude/skills/` (or project `.claude/skills/`), or register via `.claude-plugin/marketplace.json`. Optional hooks: `adapters/claude-code/.claude/settings.example.json`.
 - **OpenAI Codex / Cursor / GitHub Copilot:** Copy `adapters/<agent>/` skill folders into `.agents/skills/` (or `.github/skills/` for Copilot).
-- **Google Antigravity / Gemini CLI:** Copy `adapters/gemini-antigravity/.agents/skills/` to `~/.gemini/config/skills/` (1 level flat) or project `.agents/skills/`. See `adapters/gemini-antigravity/mcp_config.example.json` & `hooks.example.json`.
+- **Google Antigravity / Gemini CLI:**
+  - *Recommended — single toggleable plugin card (syncs across Remote VMs):*
+    ```bash
+    python3 scripts/build_release.py --version v0.2.0 --target antigravity-plugin --out-dir dist
+    ```
+    Upload `dist/agent-cad-skill-antigravity-plugin-v0.2.0.zip` in Antigravity under **Plugins → Installed → + Create**. All 7 CAD skills appear as one `agent-cad-skill` card you can enable/disable with one click. *(Alternatively, place the unpacked folder under `~/.gemini/config/plugins/agent-cad-skill/` for machine-local use.)*
+  - *Individual skills (flat 1-level):* Copy `adapters/gemini-antigravity/.agents/skills/*` into `~/.gemini/config/skills/` or project `.agents/skills/`.
+  - *Optional MCP & hooks:* See `adapters/gemini-antigravity/mcp_config.example.json` & `hooks.example.json`.
 
 ---
 

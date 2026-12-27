@@ -17,11 +17,15 @@ sys.path.insert(0, str(ROOT / "hooks"))
 import ashby_select  # noqa: E402
 import audit_drawing_gps  # noqa: E402
 import check_mesh  # noqa: E402
+import fkm_linear  # noqa: E402
 import inspect_step_tree  # noqa: E402
+import iso281_bearing  # noqa: E402
 import iso286_fits  # noqa: E402
 import pre_cad_gate  # noqa: E402
 import stop_claim_gate  # noqa: E402
+import thermo_fluids  # noqa: E402
 import tolerance_stackup  # noqa: E402
+import vdi2230_bolt  # noqa: E402
 
 
 def _write_unit_cube_ascii_stl(path: pathlib.Path, size: float = 10.0) -> None:
@@ -160,6 +164,71 @@ END-ISO-10303-21;
         self.assertEqual(res["assembly_occurrences"], 2)
         self.assertEqual(res["estimated_max_depth"], 1)
         self.assertIn("AP242", res["schema"])
+
+    def test_iso281_6208_vs_6308(self) -> None:
+        r6208 = iso281_bearing.calc_bearing_life(
+            C_kN=32.5, C0_kN=19.0, Fr_N=3000, Fa_N=750, rpm=1480, f0=14.0, K_A=1.25, target_L10h=25000
+        )
+        self.assertEqual(r6208["status"], "FAIL")
+        self.assertLess(r6208["L10h"], 20000)
+
+        r6308 = iso281_bearing.calc_bearing_life(
+            C_kN=42.3, C0_kN=24.0, Fr_N=3000, Fa_N=750, rpm=1480, f0=13.2, K_A=1.25, target_L10h=25000
+        )
+        self.assertEqual(r6308["status"], "PASS")
+        self.assertGreater(r6308["L10h"], 25000)
+        self.assertGreater(r6308["S0_static_safety"], 5.0)
+
+    def test_vdi2230_r10_washer_fix(self) -> None:
+        # Direct M10 10.9 on cast iron without washer -> high surface pressure FAIL
+        direct = vdi2230_bolt.calc_vdi2230(
+            thread="M10", prop_class="10.9", clamp_len_mm=22.0,
+            FA_N=4641.0, FQ_N=1933.0, alpha_A=1.6, p_G_MPa=420.0,
+        )
+        self.assertEqual(direct["status"], "FAIL")
+        self.assertIn("R10_SURFACE_PRESSURE_EXCEEDED", direct["failures"])
+
+        # With hardened ISO 7090 washer (dw = 18.0 mm) -> PASS
+        washer = vdi2230_bolt.calc_vdi2230(
+            thread="M10", prop_class="10.9", clamp_len_mm=22.0,
+            FA_N=4641.0, FQ_N=1933.0, alpha_A=1.6, p_G_MPa=420.0, dw_mm=18.0,
+        )
+        self.assertEqual(washer["status"], "PASS")
+        self.assertLess(washer["R10_p_max_MPa"], 420.0)
+        self.assertGreater(washer["R13_tightening_torque_Nm"], 30.0)
+
+    def test_fkm_linear_pass_and_escalation(self) -> None:
+        ok = fkm_linear.calc_fkm_linear(
+            material_family="cast_iron", Rp02_MPa=250.0, Rm_MPa=400.0,
+            sigma_max_static_MPa=25.4, sigma_a_MPa=9.2, sigma_m_MPa=9.2,
+            K_t=1.45, j_s=1.4, j_D=1.4, j_G=1.25, f_W_sigma=0.35, M_sigma=0.35,
+        )
+        self.assertEqual(ok["status"], "PASS")
+        self.assertLess(ok["static"]["a_BK_s"], 1.0)
+        self.assertLess(ok["fatigue"]["a_BK_D"], 1.0)
+        self.assertFalse(ok["escalate_to_fkm_nonlinear"])
+
+        hot_alu = fkm_linear.calc_fkm_linear(
+            material_family="aluminum", Rp02_MPa=240.0, Rm_MPa=290.0,
+            sigma_max_static_MPa=50.0, temp_C=250.0,
+        )
+        self.assertEqual(hot_alu["status"], "OUT_OF_VALIDITY")
+
+        over = fkm_linear.calc_fkm_linear(
+            material_family="steel", Rp02_MPa=235.0, Rm_MPa=360.0,
+            sigma_max_static_MPa=220.0, K_t=1.5,
+        )
+        self.assertEqual(over["status"], "FAIL")
+        self.assertTrue(over["escalate_to_fkm_nonlinear"])
+
+    def test_thermo_fluids_smooth_vs_finned(self) -> None:
+        smooth = thermo_fluids.solve_surface_temp(Q_W=49.0, area_m2=0.052, T_amb_C=30.0, emissivity=0.85, air_vel_ms=0.0)
+        self.assertEqual(smooth["status"], "FAIL")
+        self.assertGreater(smooth["T_surface_C"], 70.0)
+
+        finned_forced = thermo_fluids.solve_surface_temp(Q_W=49.0, area_m2=0.115, T_amb_C=30.0, emissivity=0.85, air_vel_ms=1.0)
+        self.assertEqual(finned_forced["status"], "PASS")
+        self.assertLess(finned_forced["T_surface_C"], 65.0)
 
     def test_validate_skill_cli(self) -> None:
         proc = subprocess.run([sys.executable, str(ROOT / "core" / "scripts" / "release" / "validate_skill.py")], capture_output=True, text=True)

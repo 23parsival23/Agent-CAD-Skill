@@ -43,6 +43,13 @@ A German mirror lives under [`locales/de/`](./locales/de/) — see [`README.de.m
 - `locales/de/` — German mirror (checked for drift via `core/scripts/release/check_i18n.py`)
 - `scripts/sync_adapters.py` — Deterministic adapter exporter from English SSOT
 
+## Install (Major Coding Agents)
+
+- **`npx skills` (universal):** `npx skills add 23parsival23/Agent-CAD-Skill`
+- **Claude Code:** Copy `adapters/claude-code/.claude/skills/` to `~/.claude/skills/` (or project `.claude/skills/`), or add via `.claude-plugin/marketplace.json`. Optional hooks: `adapters/claude-code/.claude/settings.example.json`.
+- **OpenAI Codex / Cursor / GitHub Copilot:** Copy `adapters/<agent>/` skill folders into `.agents/skills/` (or `.github/skills/` for Copilot).
+- **Google Antigravity / Gemini CLI:** Copy `adapters/gemini-antigravity/.agents/skills/` to `~/.gemini/config/skills/` (1 level flat) or project `.agents/skills/`. See `adapters/gemini-antigravity/mcp_config.example.json` & `hooks.example.json`.
+
 ## Quick Start & Validation
 
 ```bash

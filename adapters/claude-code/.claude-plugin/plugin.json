@@ -1,0 +1,7 @@
+{
+  "name": "agent-cad-skill",
+  "version": "0.1.0",
+  "description": "Token-lean mechanical CAD engineering skill suite (English SSOT).",
+  "license": "MIT OR Apache-2.0",
+  "skills": "./.claude/skills"
+}

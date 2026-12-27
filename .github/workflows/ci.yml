@@ -32,3 +32,6 @@ jobs:
 
       - name: Run unit tests
         run: python3 -m unittest discover -s tests -v
+
+      - name: Run trigger evaluation suite (56 cases)
+        run: python3 evals/run_evals.py

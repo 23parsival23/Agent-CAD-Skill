@@ -1,0 +1,31 @@
+# Optional heavy simulation & B-Rep verification container for Agent-CAD-Skill.
+# Keeps the core pure-stdlib skill suite completely lightweight.
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    calculix-ccx \
+    libgl1 \
+    libglib2.0-0 \
+    libxrender1 \
+    libxext6 \
+    libgomp1 \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir \
+    numpy>=2.0 \
+    scipy>=1.14 \
+    pyyaml>=6.0.2 \
+    CoolProp>=6.6 \
+    fluids>=1.0 \
+    ht>=1.0 \
+    trimesh>=4.4 \
+    gmsh>=4.12 \
+    pylife>=2.0 \
+    cadquery-ocp>=7.7
+
+WORKDIR /workspace
+CMD ["bash"]

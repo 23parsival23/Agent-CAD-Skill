@@ -1,0 +1,48 @@
+{
+  "schema": "agent-cad-skill/export-manifest/v1",
+  "revision": "ref-v0.2",
+  "generated_utc": "2026-12-27T20:18:47.440081+00:00",
+  "file_count": 8,
+  "files": [
+    {
+      "path": "calc-report.json",
+      "bytes": 6145,
+      "sha256": "23377b3a6cd3d5cde00856905f1cfa940d6b1207f6e944ff9ef6886063a09b30"
+    },
+    {
+      "path": "design-brief.yaml",
+      "bytes": 1523,
+      "sha256": "e55c648a83dbd929693b50cd84feb7c6f7166e83e5d3b2b6339d9561e7b4c6ed"
+    },
+    {
+      "path": "drawing-spec.md",
+      "bytes": 1122,
+      "sha256": "2a97b3175bc4516afa5d9d7ca1fa4e25f79d2592246de1d70686d8d648990af8"
+    },
+    {
+      "path": "gps-audit.json",
+      "bytes": 174,
+      "sha256": "3cb96cb385a2d03117385af4341e58d184f1163b9ebb8c2178fac8258e394b6d"
+    },
+    {
+      "path": "parameters.json",
+      "bytes": 629,
+      "sha256": "3d4c2c27a8adcc9ecaed9fb5b87274992c5b1b34da3d2f104885c997c5093232"
+    },
+    {
+      "path": "release-review-package.md",
+      "bytes": 1235,
+      "sha256": "03d7a32f4833d0b1d65e3c912fb6eceb7a7b60b66bf99ad32b2a3b3719a39421"
+    },
+    {
+      "path": "stackup-input.json",
+      "bytes": 342,
+      "sha256": "ca154a51e3552f2f647054b72f291426dfd0e4fa7d1e194eaa55e0f4286e5688"
+    },
+    {
+      "path": "verification-report.md",
+      "bytes": 1322,
+      "sha256": "49d468bb97f74a886572ca5cd8ac49d59f1a4ec68e3071017abf2fc6b2275d25"
+    }
+  ]
+}

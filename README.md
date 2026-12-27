@@ -120,12 +120,18 @@ flowchart TD
 
 | Category | Pure-Stdlib & Ready Today (CI-Verified) | Optional Heavy Wrappers (`NOT_INSTALLED` if Absent) |
 | :--- | :--- | :--- |
-| **Calculations** | `iso281_bearing.py`, `vdi2230_bolt.py`, `fkm_linear.py`, `thermo_fluids.py`, `iso286_fits.py`, `tolerance_stackup.py`, `ashby_select.py`, `lookup_standard.py` | `CoolProp` / `fluids` / `ht` extensions |
+| **Calculations** | `iso281_bearing.py`, `vdi2230_bolt.py`, `fkm_linear.py`, `buckling_check.py`, `din743_shaft.py`, `weld_throat_calc.py`, `thermo_fluids.py`, `iso286_fits.py`, `tolerance_stackup.py`, `ashby_select.py`, `lookup_standard.py` | `CoolProp` / `fluids` / `ht` extensions (optional `docker/Dockerfile.sim`) |
 | **Verification** | `check_mesh.py` (ASCII/Binary STL), `inspect_step_tree.py` (kernel-free STEP scanner), `audit_drawing_gps.py` (ISO-GPS 2026 linter) | `verify_brep_ocp.py`, `check_dfm_brep.py` (`cadquery-ocp`), `audit_param_rebuild.py` (SolidCraft/build123d) |
 | **Simulation** | — | `gmsh_mesh.py`, `run_calculix.py`, `check_fem_plausibility.py`, `openfoam_case.py` |
-| **Release & QA** | `validate_skill.py`, `check_i18n.py`, `lookup_preset.py`, `export_manifest.py`, `scripts/sync_adapters.py`, `scripts/build_release.py` | `dpp_manifest.py` (extended ESPR/AAS metadata) |
+| **Release & QA** | `validate_skill.py`, `check_i18n.py`, `lookup_preset.py`, `export_manifest.py`, `evals/run_evals.py` (56 cases), `scripts/sync_adapters.py`, `scripts/build_release.py` | `dpp_manifest.py` (extended ESPR/AAS metadata) |
 
-See [`TEST_MATRIX.md`](./TEST_MATRIX.md) for the exact verification status of every component and [`SECURITY.md`](./SECURITY.md) for MCP sandboxing and CVE guardrails.
+See [`TEST_MATRIX.md`](./TEST_MATRIX.md) for the exact verification status, [`SECURITY.md`](./SECURITY.md) for MCP sandboxing and CVE guardrails, [`examples/03-bearing-housing-lb40ht/`](./examples/03-bearing-housing-lb40ht/) for a worked end-to-end calculation fixture, and [`docker/README.md`](./docker/README.md) for the optional heavy solver container.
+
+---
+
+## Companion Repository
+
+- **[`Agent-PDM-PLM-Skill`](https://github.com/23parsival23/Agent-PDM-PLM-Skill)** — Dedicated skill for part numbering, revision rules, lifecycle states (`In Work → Released → Obsolete`), and ECN/ECO change control (intentionally separated from CAD modeling).
 
 ---
 

@@ -1,0 +1,40 @@
+object_name: "pump bearing housing"
+example_id: "03-bearing-housing-lb40ht"
+revision_intent: "worked reference walkthrough"
+variation_type: AV
+batch_size: 250
+demands_F:
+  - id: F1
+    description: "Shaft diameter 40 mm, center height 112 mm above S355 baseplate, fixed bearing"
+    value: "d=40 mm, H=112 mm"
+    verify: "measure + drawing"
+  - id: F2
+    description: "Operating load Fr=3000 N, Fa=750 N at n=1480 min^-1, K_A=1.25, L10h >= 25000 h"
+    value: "Fr=3000 N, Fa=750 N, L10h>=25000 h"
+    verify: "iso281_bearing.py"
+  - id: F3
+    description: "Static peak 2.5x load; FKM utilization <= 1.0 (no NDT, j_G=1.25)"
+    value: "a_BK <= 1.0"
+    verify: "fkm_linear.py"
+  - id: F4
+    description: "Bearing temperature 95 C (dT=75 K), ambient 30 C, touch surface <= 65 C (ISO 13732-1)"
+    value: "T_s <= 65 C"
+    verify: "thermo_fluids.py"
+  - id: F5
+    description: "Baseplate bolted joint (4x M10 10.9) passes VDI 2230 R7/R10/R12"
+    value: "p_max <= 420 MPa"
+    verify: "vdi2230_bolt.py"
+wishes_W:
+  - id: W1
+    description: "Low mass and cost-effective casting for 250 pcs/year"
+    weight: 2
+environment:
+  temp_min_C: 20
+  temp_max_C: 95
+  medium: "process pump environment (95 C bearing, 110 C fluid side)"
+manufacturing:
+  primary_process: "sand-casting + CNC finish"
+  post_processing: ["shot-blast", "machined datums & bearing seat", "paint exterior"]
+material:
+  preferred: "EN-GJS-400-15"
+  note: "Switched from aluminum EN AC-42100-T6 at Gate 1 due to +67.5 um thermal fit mismatch at dT=75 K."

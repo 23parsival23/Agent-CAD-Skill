@@ -1,0 +1,209 @@
+{
+  "example": "03-bearing-housing-lb40ht",
+  "thermal_fit_mismatch_alu_vs_gjs": {
+    "alu_en_ac_42100_t6": {
+      "status": "OK",
+      "source_status": "CALCULATED",
+      "nominal_mm": 90.0,
+      "range_step_mm": [
+        80,
+        120
+      ],
+      "it_grade": "IT7",
+      "i_um": 2.1725,
+      "tolerance_width_um_formula": 34.76,
+      "note": "Confirm final rounded table value against licensed ISO 286-1 if contractually critical.",
+      "thermal_delta_clearance_um": 67.5
+    },
+    "cast_iron_en_gjs_400_15": {
+      "status": "OK",
+      "source_status": "CALCULATED",
+      "nominal_mm": 90.0,
+      "range_step_mm": [
+        80,
+        120
+      ],
+      "it_grade": "IT7",
+      "i_um": 2.1725,
+      "tolerance_width_um_formula": 34.76,
+      "note": "Confirm final rounded table value against licensed ISO 286-1 if contractually critical.",
+      "thermal_delta_clearance_um": 2.03
+    }
+  },
+  "bearing_6208_attempt": {
+    "status": "FAIL",
+    "source_status": "CALCULATED",
+    "standard": "ISO 281 / ISO 76",
+    "bearing_type": "ball",
+    "p_exponent": 3.0,
+    "f0_Fa_over_C0": 0.5526,
+    "e": 0.2441,
+    "Y": 1.821,
+    "Fa_over_Fr": 0.25,
+    "load_regime": "combined_radial_axial",
+    "P_N": 3045.7,
+    "L10_mrev": 1214.98,
+    "L10h": 13682.2,
+    "target_L10h": 25000.0,
+    "S0_static_safety": 5.07,
+    "note": "Basic rating life L10h assumes clean, adequately lubricated CN bearing. Verify C/C0/f0 from catalog."
+  },
+  "bearing_6308_selected": {
+    "status": "PASS",
+    "source_status": "CALCULATED",
+    "standard": "ISO 281 / ISO 76",
+    "bearing_type": "ball",
+    "p_exponent": 3.0,
+    "f0_Fa_over_C0": 0.4125,
+    "e": 0.2278,
+    "Y": 1.9351,
+    "Fa_over_Fr": 0.25,
+    "load_regime": "combined_radial_axial",
+    "P_N": 3131.3,
+    "L10_mrev": 2465.19,
+    "L10h": 27761.1,
+    "target_L10h": 25000.0,
+    "S0_static_safety": 6.4,
+    "note": "Basic rating life L10h assumes clean, adequately lubricated CN bearing. Verify C/C0/f0 from catalog."
+  },
+  "thermal_smooth_housing": {
+    "status": "FAIL",
+    "source_status": "CALCULATED",
+    "model": "Churchill-Chu + Stefan-Boltzmann (dry air 1 atm)",
+    "coolprop_available": false,
+    "Q_W": 49.0,
+    "area_m2": 0.052,
+    "T_amb_C": 30.0,
+    "air_vel_ms": 0.0,
+    "T_surface_C": 97.2,
+    "h_conv_W_m2K": 6.58,
+    "h_rad_W_m2K": 7.44,
+    "iso_13732_1_limit_C": 65.0,
+    "burn_threshold_51C_exceeded": true,
+    "note": "Above 51 C add touch warning W017 (ASR A1.3) or guarding for sustained metal contact; verify with CFD if complex enclosure."
+  },
+  "thermal_finned_forced_1ms": {
+    "status": "PASS",
+    "source_status": "CALCULATED",
+    "model": "Churchill-Chu + Stefan-Boltzmann (dry air 1 atm)",
+    "coolprop_available": false,
+    "Q_W": 49.0,
+    "area_m2": 0.115,
+    "T_amb_C": 30.0,
+    "air_vel_ms": 1.0,
+    "T_surface_C": 54.2,
+    "h_conv_W_m2K": 11.53,
+    "h_rad_W_m2K": 6.05,
+    "iso_13732_1_limit_C": 65.0,
+    "burn_threshold_51C_exceeded": true,
+    "note": "Above 51 C add touch warning W017 (ASR A1.3) or guarding for sustained metal contact; verify with CFD if complex enclosure."
+  },
+  "fkm_neck_check": {
+    "status": "PASS",
+    "source_status": "CALCULATED",
+    "standard": "FKM Guideline Linear (7th ed. 2020) \u2014 screening calculation",
+    "material_family": "cast_iron",
+    "static": {
+      "sigma_local_MPa": 36.83,
+      "sigma_SK_allow_MPa": 142.86,
+      "j_ges": 1.75,
+      "a_BK_s": 0.258
+    },
+    "fatigue": {
+      "cycles": 10000000.0,
+      "sigma_a_local_MPa": 13.34,
+      "sigma_D_allow_MPa": 78.16,
+      "j_D_ges": 1.75,
+      "a_BK_D": 0.171
+    },
+    "escalate_to_fkm_nonlinear": false,
+    "note": "FKM excludes buckling/stability \u2014 run buckling check separately. Confirm official material factors from licensed FKM 7th ed."
+  },
+  "bolt_m10_direct_attempt": {
+    "status": "FAIL",
+    "source_status": "CALCULATED",
+    "standard": "VDI 2230 Part 1:2015-11 (simplified cone compliance)",
+    "thread": "M10",
+    "property_class": "10.9",
+    "As_mm2": 57.99,
+    "dw_mm": 14.62,
+    "dh_mm": 11.0,
+    "Ap_bearing_mm2": 72.93,
+    "FK_erf_N": 15464.0,
+    "phi_n": 0.0612,
+    "F_Z_N": 3166.3,
+    "FM_min_N": 22987.1,
+    "FM_max_N": 36779.3,
+    "FM_zul_90pct_N": 46200.6,
+    "R7_yield_utilization": 0.796,
+    "R10_p_max_MPa": 564.0,
+    "R10_p_90pct_MPa": 693.2,
+    "R10_p_G_limit_MPa": 420.0,
+    "R11_min_engagement_rec_mm": 18.0,
+    "R12_slip_safety": 1.45,
+    "R13_tightening_torque_Nm": 37.5,
+    "failures": [
+      "R10_SURFACE_PRESSURE_EXCEEDED"
+    ],
+    "note": "Verify exact flange compliance, R8/R9 dynamic fatigue, and licensed p_G limits for safety-critical joints."
+  },
+  "bolt_m10_with_iso7090_washer": {
+    "status": "PASS",
+    "source_status": "CALCULATED",
+    "standard": "VDI 2230 Part 1:2015-11 (simplified cone compliance)",
+    "thread": "M10",
+    "property_class": "10.9",
+    "As_mm2": 57.99,
+    "dw_mm": 18.0,
+    "dh_mm": 11.0,
+    "Ap_bearing_mm2": 159.44,
+    "FK_erf_N": 15464.0,
+    "phi_n": 0.047,
+    "F_Z_N": 3268.8,
+    "FM_min_N": 23155.6,
+    "FM_max_N": 37048.9,
+    "FM_zul_90pct_N": 46200.6,
+    "R7_yield_utilization": 0.802,
+    "R10_p_max_MPa": 260.1,
+    "R10_p_90pct_MPa": 317.5,
+    "R10_p_G_limit_MPa": 420.0,
+    "R11_min_engagement_rec_mm": 18.0,
+    "R12_slip_safety": 1.45,
+    "R13_tightening_torque_Nm": 40.1,
+    "failures": [],
+    "note": "Verify exact flange compliance, R8/R9 dynamic fatigue, and licensed p_G limits for safety-critical joints."
+  },
+  "axial_tolerance_stackup": {
+    "status": "PASS",
+    "source_status": "CALCULATED",
+    "mean_mm": 0.15,
+    "worst_case_mm": [
+      0.02,
+      0.28
+    ],
+    "rss_3sigma_mm": [
+      0.0719,
+      0.2281
+    ],
+    "monte_carlo_99_73_mm": [
+      0.072,
+      0.228
+    ],
+    "mc_samples": 100000,
+    "mc_fail_rate_pct": 0.0,
+    "variance_contribution": [
+      {
+        "name": "bearing_width_B_6308",
+        "share_pct": 59.0
+      },
+      {
+        "name": "retaining_ring_DIN472_s",
+        "share_pct": 26.2
+      },
+      {
+        "name": "groove_span_Lg",
+        "share_pct": 14.8
+      }
+    ]
+  }
+}

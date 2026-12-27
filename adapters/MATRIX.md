@@ -8,7 +8,7 @@ All adapters are synced deterministically from the **authoritative English SSOT 
 | **OpenAI Codex** | `.agents/skills/<name>/SKILL.md` | Reads only `name` & `description`; use `agents/openai.yaml` sidecar for invocation policy & MCP dependencies; 2% startup budget | Sandbox modes (`read-only`/`workspace-write`) + approval policy | `~/.codex/config.toml` |
 | **Cursor** | `.agents/skills/` or `.cursor/skills/` (fallback `.claude/skills/`) | Complementary `.cursor/rules/*.mdc` for always-on gates | Workflow script enforcement | `.cursor/mcp.json` |
 | **GitHub Copilot** | `.github/skills/` or `.agents/skills/` | Supports `context: inline | fork`, `disable-model-invocation` | CI workflow gates (`.github/workflows/ci.yml`) | VS Code `mcp.json` / Copilot CLI plugins |
-| **Google Antigravity / Gemini CLI** | `.agents/skills/<name>/SKILL.md` (Global: `~/.gemini/config/skills/`, 1 level flat) | Rules in `.agents/rules/` / `GEMINI.md`; plugin bundle via `plugin.json` | Sync hooks (`PreToolUse`, `PostToolUse`, `Stop`, `SessionStart`) + OS sandbox | `~/.gemini/config/mcp_config.json` (key `serverUrl`) |
+| **Google Antigravity / Gemini CLI** | `.agents/skills/<name>/SKILL.md` (Global: `~/.gemini/config/skills/`, 1 level flat) or native plugin `plugins/agent-cad-skill/` | `plugin.json` bundle built via `scripts/build_release.py --target antigravity-plugin` (single toggleable card synced to Remote) | Sync hooks (`PreToolUse`, `PostToolUse`, `Stop`, `SessionStart`) + OS sandbox | `~/.gemini/config/mcp_config.json` (key `serverUrl`) |
 
 ## `npx skills` Compatibility
 

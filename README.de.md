@@ -26,6 +26,22 @@
 - `cad-cfd-thermal` — VDI-Wärmeatlas 1D, ISO 13732-1, Manifolds, Kühlung, OpenFOAM/foamlib
 - `cad-dfx-manufacturing` — Sehr ausführliche DFM-Module (bestimmte/unbestimmte Schneide, EDM, Polymer- & Metall-AM, Blech, Guss, Spritzguss, Schweißen/Fügen, Oberfläche/Wärmebehandlung, Prozessketten, Holz/ECAD) + DfA/Service/ESPR/Kosten
 
+## Installation als Antigravity-Plug-in (1 Karte für alle Remote-VMs)
+
+Direkt aus dem GitHub-Repo (CLI, nutzt `plugin.json` im Repo-Root; bei neuen Releases erneut ausführen):
+
+```bash
+agy plugin install https://github.com/23parsival23/Agent-CAD-Skill
+```
+
+Oder als selbstständiges Plug-in-ZIP für den Upload in der UI:
+
+```bash
+python3 scripts/build_release.py --version v0.2.0 --target antigravity-plugin --out-dir dist
+```
+
+Anschließend `dist/agent-cad-skill-antigravity-plugin-v0.2.0.zip` in Antigravity unter **Plug-ins → Installiert → + Erstellen** hochladen. Das Bundle enthält `plugin.json`, alle 7 CAD-Skills **sowie `core/`** (Rechner, Presets, Normdaten, Contracts) als **eine einzige an-/abschaltbare Karte `agent-cad-skill`**, die automatisch über **Antigravity Remote** synchronisiert wird.
+
 ## Validierung
 
 ```bash

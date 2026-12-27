@@ -1,54 +1,172 @@
 # Agent CAD Skill
 
-**English is the authoritative Single Source of Truth (SSOT) for releases and agent adapters.**  
-A German mirror lives under [`locales/de/`](./locales/de/) — see [`README.de.md`](./README.de.md).
+![Version](https://img.shields.io/badge/release-v0.1.0-blue)
+![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-green)
+![Standard](https://img.shields.io/badge/standard-agentskills.io-informational)
+![Startup Tokens](https://img.shields.io/badge/startup%20cost-~660%20tokens-brightgreen)
+![Tests](https://img.shields.io/badge/tests-12%2F12%20passing-success)
+![i18n](https://img.shields.io/badge/SSOT-EN%20%2B%20DE%20mirror-lightgrey)
 
-`agent-cad-skill` is an agent-agnostic, token-efficient CAD and mechanical engineering skill suite built on the open [`SKILL.md` (agentskills.io)](https://agentskills.io/home) standard. It pairs German mechanical engineering methodology (VDI 2221:2019, VDI/VDE 2206:2021, FKM 7th ed., VDI 2230, ISO-GPS 2026) with deterministic Python verification scripts, configurable autonomy, and adapters for major coding agents.
+**English is the authoritative Single Source of Truth (SSOT) for releases and coding-agent adapters.**  
+A synchronized German mirror lives under [`locales/de/`](./locales/de/) — see [`README.de.md`](./README.de.md).
 
-## Design Principles
+`agent-cad-skill` is an agent-agnostic, **token-efficient** CAD and mechanical engineering skill suite built on the open [`SKILL.md` (agentskills.io)](https://agentskills.io/home) standard. It combines German mechanical engineering discipline (**VDI 2221:2019**, **VDI/VDE 2206:2021**, **FKM 7th ed.**, **VDI 2230**, **ISO 281**, **ISO-GPS 2026**) with deterministic Python calculators, geometry/drawing verification oracles, configurable autonomy, and adapters for major coding agents — without flooding the model context window.
 
-1. **Minimal Token Footprint (1-Level Progressive Disclosure):** Seven flat peer skills under `skills/`. Every `SKILL.md` stays ≤ 200 lines (~700–770 tokens total startup metadata). Agents only open the single reference file needed for the current feature or process.
-2. **Tools Compute, Models Orchestrate:** Large norm tables live in `core/data/*.json` and are queried via CLI scripts — never dumped verbatim into context. Scripts emit compact JSON (`PASS` / `FAIL` + key numbers).
-3. **Configurable Autonomy & Depth:**
+---
+
+## How It Works & Saves Tokens (Progressive Disclosure)
+
+Instead of loading a monolithic CAD policy or dumping entire norm tables into the prompt, the suite uses **strict 1-level progressive disclosure**. The agent descends only into the exact skill, reference file, or CLI query required by the active task — and **always** runs the final *Measure-then-Claim* verification gate before reporting completion.
+
+```mermaid
+flowchart TD
+    U["User Task (e.g., bracket, shaft, LPBF manifold, drawing audit)"]
+
+    subgraph L0["Layer 0: Startup — Always Loaded (~660 tokens total)"]
+        M["7 Flat Skill Headers: name + description only"]
+    end
+
+    subgraph L1["Layer 1: Activate ONE Matching SKILL.md (39–60 lines)"]
+        S1["cad-engineering (End-to-End Orchestrator)"]
+        S2["cad-materials-mechanics"]
+        S3["cad-parametric-rms"]
+        S4["cad-drawing-gps"]
+        S5["cad-simulation-fem"]
+        S6["cad-cfd-thermal"]
+        S7["cad-dfx-manufacturing"]
+    end
+
+    subgraph L2["Layer 2: On-Demand Deep Dive (Zero Unrelated Context)"]
+        R["Single references/*.md (1 level flat — NO multi-hop chains)"]
+        C["CLI Scripts: core/scripts/calc & release (compact JSON only)"]
+        D["Single-key Lookup: lookup_preset.py / lookup_standard.py"]
+    end
+
+    subgraph L3["Layer 3: CAD Execution (work/ Directory Only)"]
+        CAD["MCP / API Backend (SolidCraft, FreeCAD, Fusion 360, Onshape, build123d)"]
+    end
+
+    subgraph G4["Mandatory Gate 4: Measure-then-Claim (Always Runs)"]
+        V["Geometry / STEP / Mesh / GPS Verification + Multi-View & Section Check"]
+        H{"Stop Hook & Engineer Sign-Off"}
+        REL["verification-report.md + release-review-package.md (work/ -> release/)"]
+    end
+
+    U --> M
+    M -->|"Matches task intent"| L1
+    S1 -->|"Routes only when needed"| S2 & S3 & S4 & S5 & S6 & S7
+    L1 -->|"Need domain rule?"| R
+    L1 -->|"Need calculation?"| C
+    L1 -->|"Need 1 norm/preset value?"| D
+    R & C & D -->|"Locked parameters.json"| CAD
+    CAD --> V
+    V -->|"FAIL -> targeted repair loop"| CAD
+    V -->|"PASS"| H
+    H -->|"Approved"| REL
+```
+
+### Measured Token Footprint (Verified by `validate_skill.py`)
+
+| Layer | What Enters Context | Typical Cost |
+| :--- | :--- | :--- |
+| **Layer 0 — Startup** | `name` + `description` of all 7 skills | **~660 tokens total** |
+| **Layer 1 — Single `SKILL.md`** | 39–60 lines of workflow + lookup table | **~400–650 tokens** |
+| **Layer 2 — Single `references/*.md`** | Only the active process or machine element | **~300–900 tokens** |
+| **Layer 2 — CLI Query / Script** | Compact JSON (`PASS`/`FAIL` + key numbers) | **~80–250 tokens** |
+| **Never Loaded** | Full norm JSONs, unrelated DFM docs, unfiltered MCP catalogs, full topology dumps | **0 tokens** |
+
+---
+
+## Core Design Principles
+
+1. **Tools Compute, Models Orchestrate:** Large standards tables live in `core/data/*.json` and editable YAML presets in `core/presets/`. Agents query a single key via CLI rather than reading entire files.
+2. **Configurable Autonomy & Depth (`cad-profile.yaml`):**
    - `autonomy_profile`: `autonomous` | `balanced` *(default)* | `strict`
    - `depth_profile`: `standard` *(default)* | `extended` *(FEM/CFD, ISO 21920/2553, CTQ/SPC, part families, corrosion/media classes, CE/FMEA/EN 10204)*
-4. **Mandatory End-of-Design Verification (*Measure-then-Claim*):** No task completes without a final check (geometry/mesh oracle, brief-vs-measured table, multi-view + section inspection, and `verification-report.md`). Enforced via hooks where supported (Claude Code, Google Antigravity) and a mandatory final gate elsewhere.
-5. **Engineering Object Naming Only (No PDM/PLM):** Parts use plain engineering descriptions (`bracket`, `angle`, `plate`, `housing`, `flange`, `shaft`, `spacer`). PDM/PLM part numbering and ECN/ECO belong in a separate companion skill.
-6. **Anti-Hallucination & Honest Source Status:** Standards data carries explicit `source_status` tags (`CALCULATED`, `TYPICAL_STARTING_VALUE`, `REFERENCE_TEMPLATE`, `UNVERIFIED_PLACEHOLDER`). Missing dimensions must be flagged `UNVERIFIED`.
+   - Goal: let the agent work autonomously inside `work/` so the human engineer mainly reviews and signs off the final `release/` package.
+3. **Mandatory End-of-Design Verification (*Measure-then-Claim*):** No task completes without checking geometry/mesh/STEP, comparing brief vs. measured dimensions, inspecting multi-view + section renders, and writing `verification-report.md`. Enforced deterministically via hooks where supported (Claude Code, Google Antigravity).
+4. **Engineering Object Naming Only (No PDM/PLM):** Parts use plain engineering descriptions (`bracket`, `angle`, `plate`, `housing`, `flange`, `shaft`, `spacer`). PDM/PLM part numbering and ECN/ECO belong in a separate companion skill.
+5. **Anti-Hallucination & Honest Source Status:** Every dataset carries explicit `source_status` tags (`CALCULATED`, `TYPICAL_STARTING_VALUE`, `REFERENCE_TEMPLATE`, `UNVERIFIED_PLACEHOLDER`). Missing catalog dimensions must be flagged `UNVERIFIED`. Optional solver wrappers report `NOT_INSTALLED` instead of fabricating output.
+
+---
+
+## End-to-End Gate Workflow (`VDI 2221:2019` / `VDI/VDE 2206:2021`)
+
+| Gate | Focus | Key Artifacts | Circuit Breaker |
+| :--- | :--- | :--- | :--- |
+| **0 — Clarify** | Requirements, environment, backend discovery | `design-brief.yaml`, `CAD_STATE.md` | Missing critical load/interface data (`balanced`/`strict`) |
+| **1 — Concept** | Demands (`F`) vs. wishes (`W`), VDI 2225, short DFMEA | Concept comparison, DFMEA | Unmitigated AP **High** at Severity `S = 9–10` |
+| **2 — Sizing** | Materials, FKM, VDI 2230, ISO 281, thermal | `calc_report.json`, `parameters.json` | Utilization `> 1.0`, `p_G` exceeded, thermal fit loss |
+| **3 — CAD & DFM** | Check-first loop, 6-group RMS, TNP hygiene, DFM | RMS model, `STEP`/`3MF`, DFM traffic light | Invalid solid, fillet-as-parent, `RED` DFM issue |
+| **4 — Verify & Release** | *Measure-then-Claim*, GPS audit, sign-off package | `verification-report.md`, `release-review-package.md`, SHA-256 manifest | Any open `FAIL` or missing verification report |
+
+---
 
 ## Skill Suite (`skills/`)
 
-| Skill | Responsibility |
-| :--- | :--- |
-| [`cad-engineering`](./skills/cad-engineering/SKILL.md) | Orchestrator: VDI 2221/2206 Gates 0–4, autonomy, `CAD_STATE.md`, mandatory final verification, release package |
-| [`cad-materials-mechanics`](./skills/cad-materials-mechanics/SKILL.md) | DIN EN materials, FKM, buckling, VDI 2230 bolts, machine elements, seals, power transmission, springs, linear axes |
-| [`cad-parametric-rms`](./skills/cad-parametric-rms/SKILL.md) | Resilient Modeling Strategy (RMS), TNP prevention, SolidCraft MCP, motors/actuators, drag chains/hoses, guards/frames |
-| [`cad-drawing-gps`](./skills/cad-drawing-gps/SKILL.md) | ISO-GPS (2026: ISO 2768:2026, ISO 22081, DIN 2769, ISO 14405-1:2026, ISO 21920), fits, tolerance stack-ups |
-| [`cad-simulation-fem`](./skills/cad-simulation-fem/SKILL.md) | Defeaturing, Gmsh/CalculiX workflow, convergence & singularity checks, hand-calc reconciliation (`context: fork`-ready) |
-| [`cad-cfd-thermal`](./skills/cad-cfd-thermal/SKILL.md) | VDI Heat Atlas 1D sizing, ISO 13732-1 touch temp, manifolds, cooling, OpenFOAM/foamlib (`context: fork`-ready) |
-| [`cad-dfx-manufacturing`](./skills/cad-dfx-manufacturing/SKILL.md) | Detailed DFM (defined/undefined cutting, EDM, polymer & metal AM, sheet metal, casting, molding, welding, surface/heat-treat, process chains, wood/ECAD) + DfA/service/ESPR/cost |
+| Skill | Lines | Startup Est. | Responsibility |
+| :--- | :---: | :---: | :--- |
+| [`cad-engineering`](./skills/cad-engineering/SKILL.md) | 60 | ~112 tok | Orchestrator: VDI 2221/2206 Gates 0–4, autonomy, `CAD_STATE.md`, final verification, release package |
+| [`cad-materials-mechanics`](./skills/cad-materials-mechanics/SKILL.md) | 45 | ~90 tok | DIN EN materials, FKM, buckling, VDI 2230 bolts, power transmission, seals/IP, springs/flexures, linear axes |
+| [`cad-parametric-rms`](./skills/cad-parametric-rms/SKILL.md) | 45 | ~94 tok | 6-group RMS, TNP prevention, SolidCraft MCP, motors/actuators, drag chains/hoses, sensors/guards/frames |
+| [`cad-drawing-gps`](./skills/cad-drawing-gps/SKILL.md) | 42 | ~80 tok | ISO-GPS 2026 (`ISO 2768:2026`, `ISO 22081`, `DIN 2769`, `ISO 14405-1:2026`, `ISO 21920`), fits, stack-ups |
+| [`cad-simulation-fem`](./skills/cad-simulation-fem/SKILL.md) | 40 | ~95 tok | Defeaturing, Gmsh/CalculiX workflow, convergence & singularity triage, hand-calc check (`context: fork`-ready) |
+| [`cad-cfd-thermal`](./skills/cad-cfd-thermal/SKILL.md) | 39 | ~87 tok | VDI Heat Atlas 1D sizing, ISO 13732-1 touch temp, manifolds, cooling, OpenFOAM/foamlib (`context: fork`-ready) |
+| [`cad-dfx-manufacturing`](./skills/cad-dfx-manufacturing/SKILL.md) | 50 | ~102 tok | Detailed DFM (defined/undefined cutting, EDM, polymer & metal AM, sheet metal, casting, molding, welding, surface/heat treat, process chains, wood/ECAD) + DfA/ESPR/cost |
 
-## Repository Layout
+---
 
-- `skills/` — Authoritative English SSOT (7 flat skills, 1-level `references/`)
-- `core/contracts/` — 9-class CAD MCP capability contract, backend mappings (SolidCraft, FreeCAD, Fusion 360, Onshape, build123d), and full CAD system/format loss matrix (incl. Siemens NX, SolidWorks, PTC Creo, CATIA, Inventor)
-- `core/data/` — Versioned JSON norm/preset lookup datasets (`source_status` tagged)
-- `core/presets/` — Editable YAML presets (autonomy, depth, manufacturing, materials, optional cost rates)
-- `core/scripts/` — Stdlib-first Python CLI tools (calc, verify, sim interfaces, release, validation)
-- `core/templates/` — Engineering artifact templates (`design-brief.yaml`, `CAD_STATE.md`, `release-review-package.md`, etc.)
-- `hooks/` — Optional deterministic lifecycle hooks (`PreToolUse`, `PostToolUse`, `Stop`, `SessionStart/compact`)
-- `adapters/` — Thin agent-specific wrappers (Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Google Antigravity)
-- `evals/` — Trigger evaluation queries (`trigger_evals.json`) and benchmark stubs
-- `examples/` — Reference part walkthroughs
-- `locales/de/` — German mirror (checked for drift via `core/scripts/release/check_i18n.py`)
-- `scripts/sync_adapters.py` — Deterministic adapter exporter from English SSOT
+## Deterministic Scripts & Oracles (`core/scripts/`)
+
+| Category | Pure-Stdlib & Ready Today (CI-Verified) | Optional Heavy Wrappers (`NOT_INSTALLED` if Absent) |
+| :--- | :--- | :--- |
+| **Calculations** | `iso281_bearing.py`, `vdi2230_bolt.py`, `fkm_linear.py`, `thermo_fluids.py`, `iso286_fits.py`, `tolerance_stackup.py`, `ashby_select.py`, `lookup_standard.py` | `CoolProp` / `fluids` / `ht` extensions |
+| **Verification** | `check_mesh.py` (ASCII/Binary STL), `inspect_step_tree.py` (kernel-free STEP scanner), `audit_drawing_gps.py` (ISO-GPS 2026 linter) | `verify_brep_ocp.py`, `check_dfm_brep.py` (`cadquery-ocp`), `audit_param_rebuild.py` (SolidCraft/build123d) |
+| **Simulation** | — | `gmsh_mesh.py`, `run_calculix.py`, `check_fem_plausibility.py`, `openfoam_case.py` |
+| **Release & QA** | `validate_skill.py`, `check_i18n.py`, `lookup_preset.py`, `export_manifest.py`, `scripts/sync_adapters.py`, `scripts/build_release.py` | `dpp_manifest.py` (extended ESPR/AAS metadata) |
+
+See [`TEST_MATRIX.md`](./TEST_MATRIX.md) for the exact verification status of every component and [`SECURITY.md`](./SECURITY.md) for MCP sandboxing and CVE guardrails.
+
+---
+
+## CAD Backend & Format Coverage
+
+- **Primary MCP reference:** **SolidCraft** (`.sc`, core tools + `--param-check strict` + `--allow-path` + atomic `batch` rollback + trap checklist)
+- **Secondary backends:** **FreeCAD** (`.FCStd`), **Autodesk Fusion 360** *(build ≥ `2703.1.20` gate)*, **PTC Onshape**, **build123d / CadQuery** (`OCP`)
+- **Format & loss matrix ([`cad-systems-formats.md`](./core/contracts/cad-systems-formats.md)):** Also covers **Siemens NX** (`.prt`, `.jt`), **SolidWorks** (`.sldprt`/`.sldasm`/`.slddrw`), **PTC Creo**, **CATIA / 3DEXPERIENCE**, **Inventor**, `STEP AP242`, `Parasolid`, `ACIS`, `IGES`, `3MF`, `STL`, `DXF`, `glTF`, `PDF`/`SVG`, and `URDF`/`OpenUSD`.
+
+---
 
 ## Install (Major Coding Agents)
 
 - **`npx skills` (universal):** `npx skills add 23parsival23/Agent-CAD-Skill`
-- **Claude Code:** Copy `adapters/claude-code/.claude/skills/` to `~/.claude/skills/` (or project `.claude/skills/`), or add via `.claude-plugin/marketplace.json`. Optional hooks: `adapters/claude-code/.claude/settings.example.json`.
+- **Claude Code:** Copy `adapters/claude-code/.claude/skills/` to `~/.claude/skills/` (or project `.claude/skills/`), or register via `.claude-plugin/marketplace.json`. Optional hooks: `adapters/claude-code/.claude/settings.example.json`.
 - **OpenAI Codex / Cursor / GitHub Copilot:** Copy `adapters/<agent>/` skill folders into `.agents/skills/` (or `.github/skills/` for Copilot).
 - **Google Antigravity / Gemini CLI:** Copy `adapters/gemini-antigravity/.agents/skills/` to `~/.gemini/config/skills/` (1 level flat) or project `.agents/skills/`. See `adapters/gemini-antigravity/mcp_config.example.json` & `hooks.example.json`.
+
+---
+
+## Repository Layout
+
+```text
+Agent-CAD-Skill/
+├── skills/               # Authoritative English SSOT (7 flat skills, 1-level references/)
+├── core/
+│   ├── contracts/        # 9-class MCP contract, backend YAMLs, CAD format loss matrix
+│   ├── data/             # source_status-tagged JSON norm datasets
+│   ├── presets/          # 29 editable YAML presets (autonomy, manufacturing, cost template)
+│   ├── scripts/          # calc/, verify/, sim/, release/ Python CLI tools
+│   └── templates/        # design-brief.yaml, CAD_STATE.md, release-review-package.md
+├── hooks/                # PreToolUse, PostToolUse, Stop, SessionStart(compact) gate scripts
+├── adapters/             # Synced wrappers: Claude Code, Codex, Cursor, Copilot, Antigravity
+├── evals/                # Trigger evaluation queries (trigger_evals.json)
+├── examples/             # Planned end-to-end reference part walkthroughs
+├── tests/                # Pure-stdlib unittest suite (12/12 passing)
+├── locales/de/           # Synchronized German mirror (README.de.md + locales/de/skills/)
+└── scripts/              # sync_adapters.py & build_release.py
+```
+
+---
 
 ## Quick Start & Validation
 
@@ -57,9 +175,18 @@ python3 core/scripts/release/validate_skill.py
 python3 core/scripts/release/check_i18n.py
 python3 -m unittest discover -s tests -v
 python3 scripts/sync_adapters.py --check
+python3 scripts/build_release.py --version v0.1.0 --out-dir dist
 ```
 
-Optional heavy solvers/oracles (OpenCascade/OCP, Gmsh, CalculiX, OpenFOAM, CoolProp, Bosch pyLife) are declared in `pyproject.toml`; wrapper scripts cleanly report `NOT_INSTALLED` instead of fabricating results when absent.
+---
+
+## Roadmap
+
+- **Live Backend Verification:** Automated headless CI regression suite against SolidCraft CLI & FreeCAD/build123d (`audit_param_rebuild.py`, `±10%` rebuild stress tests).
+- **Real Reference Fixtures (`examples/`):** Populate worked STEP/report walkthroughs for the FDM IP54 enclosure, CNC bracket, cast bearing housing (`LB-40-HT`), and LPBF hydraulic manifold.
+- **Expanded Deterministic Calculators:** `din743_shaft.py`, `buckling_check.py`, `weld_throat_calc.py`, full `CoolProp` fluid lookup, and `pyLife` / `CalculiX` / `Gmsh` container pipelines.
+- **Trigger & Silent-Failure Evals:** Automated benchmark runner measuring routing accuracy and silent-failure rates across major coding agents.
+- **Companion Skill (Separate Repo):** Dedicated PDM/PLM, part-numbering, and ECN/ECO governance skill.
 
 ## License
 

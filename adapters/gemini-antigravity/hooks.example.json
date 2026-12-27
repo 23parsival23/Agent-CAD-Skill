@@ -1,0 +1,36 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__solidcraft__.*|mcp__freecad__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ../../hooks/pre_cad_gate.py"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "mcp__solidcraft__export",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ../../hooks/post_export_verify.py"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ../../hooks/stop_claim_gate.py"
+          }
+        ]
+      }
+    ]
+  }
+}

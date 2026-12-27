@@ -1,0 +1,16 @@
+# Project CAD Profile (copy to your CAD project root as `cad-profile.yaml`)
+autonomy_profile: balanced     # autonomous | balanced | strict
+depth_profile: standard        # standard | extended
+language: en                   # en | de
+units: mm
+coordinate_system: Z-up
+primary_backend: solidcraft    # solidcraft | freecad | fusion360 | onshape | build123d
+manufacturing_processes:
+  - cnc-mill-alu
+material_preference: EN AW-6082-T6
+batch_size: 10
+general_tolerance_system: "ISO 8015 | ISO 2768:2026-m | ISO 22081"
+directories:
+  work: work/
+  release: release/
+cost_rates_preset: null        # optional path to user-supplied rates YAML

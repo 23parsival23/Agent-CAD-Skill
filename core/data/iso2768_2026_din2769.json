@@ -1,0 +1,8 @@
+{
+  "_meta": {
+    "dataset": "iso2768_2026_din2769",
+    "source_status": "UNVERIFIED_PLACEHOLDER",
+    "note": "Populate from licensed ISO 2768:2026 and DIN 2769 standards; rules live in general-tolerances-2026.md."
+  },
+  "items": {}
+}

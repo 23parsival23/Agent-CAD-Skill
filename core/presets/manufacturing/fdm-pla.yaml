@@ -1,0 +1,11 @@
+preset: fdm-pla
+source_status: TYPICAL_STARTING_VALUE
+process: FDM/FFF
+material: PLA
+min_wall_mm: 1.2
+rec_wall_mm: 2.0
+min_clearance_mm: 0.3
+max_overhang_deg_from_vertical: 45
+typical_tol_mm: "+-0.20 to +-0.40"
+typical_ra_um: 10-25
+notes: "Low heat deflection (~55 C); brass heat-set inserts for threads < M6."

@@ -1,0 +1,8 @@
+preset: laser-cutting
+source_status: TYPICAL_STARTING_VALUE
+process: 2D Laser Cutting
+material: Sheet Steel / Alu / Stainless
+min_slot_to_thickness_factor: 1.0
+min_bridge_to_thickness_factor: 1.5
+typical_tol_mm: "+-0.10 to +-0.25"
+notes: Closed DXF contours in mm, zero duplicate segments.

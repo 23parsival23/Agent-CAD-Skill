@@ -1,0 +1,11 @@
+preset: sls-pa12
+source_status: TYPICAL_STARTING_VALUE
+process: SLS
+material: PA12
+min_wall_mm: 0.8
+rec_wall_mm: 1.5
+min_clearance_mm: 0.5
+max_overhang_deg_from_vertical: 90
+typical_tol_mm: "+-0.20 to +-0.30"
+typical_ra_um: 6.3-12.5
+notes: "Self-supporting; escape holes >=4-6 mm for powder removal."

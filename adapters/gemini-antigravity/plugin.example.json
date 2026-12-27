@@ -1,0 +1,7 @@
+{
+  "name": "agent-cad-skill",
+  "version": "0.1.0",
+  "description": "Agent-agnostic CAD and mechanical engineering skill suite (SSOT English release).",
+  "skills_path": ".agents/skills",
+  "hooks_note": "Optional deterministic hooks live in ../../hooks/ (pre_cad_gate.py, post_export_verify.py, stop_claim_gate.py, rehydrate_compact_context.py)."
+}

@@ -1,0 +1,2 @@
+# Motoren, Getriebe & Aktoren
+Flanschmaße (`IEC B3/B5/B14`, `NEMA`), Zentrierbund und Lochbilder **niemals raten** (Hersteller-STEP/Datenblatt, sonst `UNVERIFIED`). Kupplungsversatz & Torsionssteifigkeit, **Stecker-/Kabelabgang inkl. Biegeradius**, Lüfter-Freiraum, Einbaulage (Kondensat/Ölstand) und Bremsen-/Geber-Zugänglichkeit prüfen. Zylinder auf Knickung, Seitenlastfreiheit und Sensor-Bauraum auslegen.

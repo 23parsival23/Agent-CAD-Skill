@@ -1,0 +1,18 @@
+backend: build123d
+priority: secondary_ci_oracle
+status: stable_oss
+mcp_transport: [python_cli]
+native_format: ".py"
+capabilities:
+  session.lifecycle: [git_versioned_source]
+  params.manage: [python_dataclass_or_json_params]
+  datum.sketch: [build123d_planes_sketches]
+  solid.feature: [build123d_brep_operations]
+  topology.query: [semantic_selectors_axis_geom_type]
+  assembly.joint: [compound_joints_collision_check]
+  measure.inspect: [ocp_brepgprop_volume_com_inertia]
+  render.visual: [external_export_render]
+  drawing.export: [export_step_brep_dxf_svg_stl_3mf]
+notes:
+  - "License-free headless Code-CAD well suited for CI regression tests."
+  - "Underlying OpenCascade (OCP) kernel doubles as the neutral STEP oracle for all other backends."

@@ -1,0 +1,2 @@
+# DFM: Oberflächentechnik & Wärmebehandlung
+Immer angeben, ob Maße **vor oder nach** Härten/Beschichten gelten! Schleifzugabe nach Härten (`0,2–0,5 mm/Seite`), Wasserstoffversprödung ab `10.9`. Schichtdicken-Vorhalt & Maskierung: Eloxal Typ II (`~5–25 µm`), Harteloxal Typ III (`~25–60 µm`), Galvanik (`~5–25 µm`), Pulverbeschichten (`~60–120 µm` — Sitze, Bezüge, Gewinde **maskieren**!). Bad-Ablauf-/Entlüftungsbohrungen vorsehen.

@@ -1,0 +1,11 @@
+preset: polyjet
+source_status: TYPICAL_STARTING_VALUE
+process: PolyJet
+material: Photopolymer / Multi-shore
+min_wall_mm: 0.8
+rec_wall_mm: 1.5
+min_clearance_mm: 0.25
+max_overhang_deg_from_vertical: 90
+typical_tol_mm: "+-0.10 to +-0.20"
+typical_ra_um: 1.6-6.3
+notes: Verify soluble/waterjet support access inside deep blind cavities.

@@ -1,0 +1,11 @@
+backend: onshape
+priority: secondary
+status: cloud_rest_and_early_access_mcp
+mcp_transport: [https_rest, mcp_early_access]
+native_format: "cloud_document"
+capabilities:
+  discovery: "api_and_featurescript_metadata_query"
+notes:
+  - "Respect API rate limits and batch metadata/export queries."
+  - "Never embed API keys or secrets in repository configs; use environment variables."
+  - "Export STEP AP242 / Parasolid .x_t for durable local verification with verify_brep_ocp.py."

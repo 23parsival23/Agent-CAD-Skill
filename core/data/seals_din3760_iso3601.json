@@ -1,0 +1,8 @@
+{
+  "_meta": {
+    "dataset": "seals_din3760_iso3601",
+    "source_status": "UNVERIFIED_PLACEHOLDER",
+    "note": "Populate from verified ISO 3601 / DIN 3760 vendor catalog; counterface rules live in design-seals-gaskets.md."
+  },
+  "items": {}
+}

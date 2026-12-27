@@ -1,0 +1,11 @@
+interface:
+  display_name: "Agent CAD Skill"
+  short_description: "Token-lean mechanical CAD engineering suite (VDI 2221, ISO-GPS 2026, DFM, Measure-then-Claim)"
+policy:
+  allow_implicit_invocation: true
+dependencies:
+  tools:
+    - type: mcp
+      name: solidcraft
+      transport: stdio
+      optional: true

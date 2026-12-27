@@ -1,0 +1,9 @@
+preset: die-sinking-edm
+source_status: TYPICAL_STARTING_VALUE
+process: Die-Sinking EDM
+material: Conductive Metal / Hardened Tool Steel
+spark_gap_per_side_mm: 0.05-0.30
+max_rib_depth_to_width: 8
+typical_tol_mm: "+-0.005 to +-0.025"
+typical_ra_um: "VDI 12-30 (Ra 0.4-3.2)"
+notes: Plan electrode wear/undersize, flushing holes, and recast removal if fatigue-critical.

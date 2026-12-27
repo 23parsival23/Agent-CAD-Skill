@@ -1,0 +1,12 @@
+preset: metal-binder-jet
+source_status: TYPICAL_STARTING_VALUE
+process: Metal Binder Jetting
+material: 316L / 17-4PH
+min_wall_mm: 1.5
+rec_wall_mm: 2.5
+min_clearance_mm: 0.5
+max_overhang_deg_from_horizontal: 45
+typical_tol_mm: "+-0.20 to +-0.50 (or +-1% sintered)"
+typical_ra_um: 4-10
+machining_allowance_mm: 0.8-1.5
+notes: "Expect ~15-22% sintering shrinkage; use setter support against furnace sag."

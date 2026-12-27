@@ -1,0 +1,8 @@
+{
+  "_meta": {
+    "dataset": "shaft_hub_din6885_5480",
+    "source_status": "UNVERIFIED_PLACEHOLDER",
+    "note": "Populate from licensed DIN 6885 / DIN 471 / DIN 472 / DIN 509 tables before release."
+  },
+  "items": {}
+}

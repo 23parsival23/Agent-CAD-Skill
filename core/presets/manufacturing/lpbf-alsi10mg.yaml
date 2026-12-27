@@ -1,0 +1,12 @@
+preset: lpbf-alsi10mg
+source_status: TYPICAL_STARTING_VALUE
+process: LPBF/SLM
+material: AlSi10Mg
+min_wall_mm: 1.0
+rec_wall_mm: 1.5
+min_clearance_mm: 0.4
+max_overhang_deg_from_horizontal: 45
+typical_tol_mm: "+-0.15 to +-0.30 (as-built)"
+typical_ra_um: "6-15 (as-built)"
+machining_allowance_mm: 1.0-2.0
+notes: "Stress relief on build plate; teardrop holes >6-8 mm; powder escape >=3-6 mm."

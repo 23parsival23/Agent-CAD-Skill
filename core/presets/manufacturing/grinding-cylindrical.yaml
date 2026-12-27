@@ -1,0 +1,9 @@
+preset: grinding-cylindrical
+source_status: TYPICAL_STARTING_VALUE
+process: Cylindrical Grinding
+material: "Hardened Steel (>45 HRC)"
+grinding_allowance_per_side_mm: 0.15-0.50
+max_internal_ld: 3.5
+typical_tol_mm: IT4-IT6
+typical_ra_um: 0.1-0.8
+notes: Mandatory DIN 509 relief & DIN 332 centers; plunge-grind lead-free seal lands.

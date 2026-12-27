@@ -1,0 +1,16 @@
+backend: fusion360
+priority: secondary
+status: local_mcp_beta
+mcp_transport: [streamable_http]
+endpoint_default: "http://127.0.0.1:27182/mcp"
+native_format: ".f3d"
+security_gate:
+  min_build_version: "2703.1.20"
+  advisory: "CVE-2026-10789"
+  start_mode: "read_only_discovery"
+capabilities:
+  discovery: "dynamic_toolset_query_required"
+notes:
+  - "Verify Autodesk Fusion build >= 2703.1.20 before enabling write actions."
+  - "Bind strictly to loopback 127.0.0.1."
+  - "Export STEP AP242 + F3D/F3Z archive for release."

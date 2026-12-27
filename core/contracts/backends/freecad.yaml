@@ -1,0 +1,20 @@
+backend: freecad
+priority: secondary
+status: stable_v1_plus
+mcp_transport: [stdio]
+server_reference: "neka-nat/freecad-mcp"
+native_format: ".FCStd"
+capabilities:
+  session.lifecycle: [open_document, create_document, save_document]
+  params.manage: [spreadsheet_aliases, execute_python]
+  datum.sketch: [partdesign_datum_plane, sketcher_api]
+  solid.feature: [partdesign_api, part_api]
+  topology.query: [semantic_bbox_or_datum_filter]
+  assembly.joint: [assembly_wb_api]
+  measure.inspect: [shape_volume_com_inertia_check]
+  render.visual: [get_view, screenshot]
+  drawing.export: [techdraw_pdf_svg, export_step_dxf_3mf_stl]
+notes:
+  - "Keep FreeCAD's embedded Python environment strictly separated from the external MCP server venv."
+  - "Even with FreeCAD 1.0/1.1 TNP heuristics, attach sketches to parametric datum planes — never volatile solid faces."
+  - "Supports native TechDraw, .FCMat materials, and CalculiX FEM workbench."

@@ -1,0 +1,21 @@
+[project]
+name = "agent-cad-skill"
+version = "0.1.0"
+description = "Agent-agnostic, token-efficient CAD and mechanical engineering skill suite (SSOT)"
+readme = "README.md"
+license = { text = "MIT OR Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+yaml = ["pyyaml>=6.0.2"]
+calc = ["numpy>=2.0", "scipy>=1.14", "pydantic>=2.8", "pyyaml>=6.0.2"]
+thermal = ["CoolProp>=6.6", "fluids>=1.0", "ht>=1.0"]
+fatigue = ["pylife>=2.0"]
+mesh = ["trimesh>=4.4"]
+brep = ["cadquery-ocp>=7.7"]
+sim = ["gmsh>=4.12", "foamlib>=1.0"]
+dev = ["pytest>=8.3", "pyyaml>=6.0.2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

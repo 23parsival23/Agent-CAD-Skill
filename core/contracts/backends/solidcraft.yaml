@@ -1,0 +1,25 @@
+backend: solidcraft
+priority: primary_reference
+status: pre_1_0_active
+mcp_transport: [stdio, bridged, headless, streamable_http]
+cli_flags:
+  strict_params: "--param-check strict"
+  sandbox_path: "--allow-path <project_dir>"
+  headless: "--headless --structured"
+  bridged: "--connect 127.0.0.1:7878"
+native_format: ".sc"
+capabilities:
+  session.lifecycle: [new_design, open, save, undo, redo, batch]
+  params.manage: [set_parameter, list_commands, describe_command]
+  datum.sketch: [execute]
+  solid.feature: [execute, batch]
+  topology.query: [body_topology, "execute:view.pick"]
+  assembly.joint: [execute, inspect_design]
+  measure.inspect: [measure, inspect_design]
+  render.visual: [screenshot, "execute:render.preflight", "execute:render.start", "execute:render.status", "execute:render.export"]
+  drawing.export: [export]
+notes:
+  - "SolidCraft evolves rapidly; always run list_commands / describe_command at session start."
+  - "Wrap risky fillets/booleans in atomic batch calls with rollback enabled."
+  - "Pre-1.0 limitations: no native FEM/CAM; some drawing symbols (surface texture, weld, parts list) may be planned — fall back to SVG/DXF post-processing or FreeCAD TechDraw."
+  - "Use STEP AP242 as the durable interchange/archive format alongside native .sc."

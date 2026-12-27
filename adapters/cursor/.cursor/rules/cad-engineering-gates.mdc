@@ -1,0 +1,10 @@
+---
+description: Token-lean CAD engineering gates (Measure-then-Claim, RMS, ISO-GPS 2026)
+alwaysApply: false
+---
+# CAD Engineering Gates (Cursor Rule Bridge)
+
+- Activate only the single matching skill from `.agents/skills/`.
+- Never preload all `references/` or `core/data/*.json` files — run CLI lookup scripts instead.
+- Always run Gate 4 verification (`check_mesh.py` / `verify_brep_ocp.py` + `verification-report.md`) before finishing.
+- Use plain engineering object names only (no PDM/PLM numbering here).

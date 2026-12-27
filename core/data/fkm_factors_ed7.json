@@ -1,0 +1,8 @@
+{
+  "_meta": {
+    "dataset": "fkm_factors_ed7",
+    "source_status": "UNVERIFIED_PLACEHOLDER",
+    "note": "Populate from licensed FKM 7th ed. (2020, VDMA) guideline tables before running production FKM checks."
+  },
+  "items": {}
+}

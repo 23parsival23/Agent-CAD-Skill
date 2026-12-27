@@ -1,0 +1,21 @@
+{
+  "_meta": {
+    "dataset": "bearings_din625",
+    "source_status": "UNVERIFIED_PLACEHOLDER",
+    "note": "Add verified DIN 625 / ISO 15 vendor rows before production sizing; only sample dimensions marked REFERENCE_TEMPLATE."
+  },
+  "items": {
+    "6208": {
+      "d_mm": 40,
+      "D_mm": 80,
+      "B_mm": 18,
+      "source_status": "REFERENCE_TEMPLATE"
+    },
+    "6308": {
+      "d_mm": 40,
+      "D_mm": 90,
+      "B_mm": 23,
+      "source_status": "REFERENCE_TEMPLATE"
+    }
+  }
+}

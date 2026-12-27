@@ -1,0 +1,201 @@
+{
+  "_meta": {
+    "dataset": "materials_din_en",
+    "source_status": "TYPICAL_STARTING_VALUE",
+    "note": "Reference room-temperature starting values only. Verify thickness-dependent (d_eff) and temperature-dependent values against EN standards / supplier certs (EN 10204 3.1) before final release."
+  },
+  "items": {
+    "S235JR": {
+      "standard": "DIN EN 10025-2",
+      "number": "1.0038",
+      "family": "steel",
+      "density_kg_m3": 7850,
+      "E_GPa": 210,
+      "Rp02_MPa": 235,
+      "Rm_MPa": 360,
+      "alpha_1e6_per_K": 11.5,
+      "k_W_mK": 50,
+      "edm_conductive": true
+    },
+    "S355J2+N": {
+      "standard": "DIN EN 10025-2",
+      "number": "1.0577",
+      "family": "steel",
+      "density_kg_m3": 7850,
+      "E_GPa": 210,
+      "Rp02_MPa": 355,
+      "Rm_MPa": 490,
+      "alpha_1e6_per_K": 11.5,
+      "k_W_mK": 45,
+      "edm_conductive": true
+    },
+    "42CrMo4+QT": {
+      "standard": "DIN EN ISO 683-2",
+      "number": "1.7225",
+      "family": "steel",
+      "density_kg_m3": 7850,
+      "E_GPa": 210,
+      "Rp02_MPa": 750,
+      "Rm_MPa": 1000,
+      "alpha_1e6_per_K": 11.5,
+      "k_W_mK": 42,
+      "edm_conductive": true
+    },
+    "100Cr6": {
+      "standard": "DIN EN ISO 683-17",
+      "number": "1.3505",
+      "family": "bearing_steel",
+      "density_kg_m3": 7810,
+      "E_GPa": 210,
+      "Rp02_MPa": 1400,
+      "Rm_MPa": 2000,
+      "alpha_1e6_per_K": 11.5,
+      "k_W_mK": 46,
+      "edm_conductive": true
+    },
+    "1.4301": {
+      "standard": "DIN EN 10088-3",
+      "number": "1.4301",
+      "family": "stainless",
+      "density_kg_m3": 7900,
+      "E_GPa": 200,
+      "Rp02_MPa": 210,
+      "Rm_MPa": 520,
+      "alpha_1e6_per_K": 16.0,
+      "k_W_mK": 15,
+      "edm_conductive": true
+    },
+    "1.4404": {
+      "standard": "DIN EN 10088-3",
+      "number": "1.4404",
+      "family": "stainless",
+      "density_kg_m3": 8000,
+      "E_GPa": 200,
+      "Rp02_MPa": 220,
+      "Rm_MPa": 520,
+      "alpha_1e6_per_K": 16.0,
+      "k_W_mK": 15,
+      "edm_conductive": true
+    },
+    "EN-GJS-400-15": {
+      "standard": "DIN EN 1563",
+      "number": "5.3106",
+      "family": "cast_iron",
+      "density_kg_m3": 7100,
+      "E_GPa": 169,
+      "Rp02_MPa": 250,
+      "Rm_MPa": 400,
+      "alpha_1e6_per_K": 11.8,
+      "k_W_mK": 36,
+      "edm_conductive": true
+    },
+    "EN AW-6061-T6": {
+      "standard": "DIN EN 573-3",
+      "number": "3.3211",
+      "family": "aluminum",
+      "density_kg_m3": 2700,
+      "E_GPa": 69,
+      "Rp02_MPa": 240,
+      "Rm_MPa": 290,
+      "alpha_1e6_per_K": 23.6,
+      "k_W_mK": 167,
+      "edm_conductive": true
+    },
+    "EN AW-6082-T6": {
+      "standard": "DIN EN 573-3",
+      "number": "3.2315",
+      "family": "aluminum",
+      "density_kg_m3": 2700,
+      "E_GPa": 70,
+      "Rp02_MPa": 250,
+      "Rm_MPa": 295,
+      "alpha_1e6_per_K": 23.4,
+      "k_W_mK": 170,
+      "edm_conductive": true
+    },
+    "EN AW-7075-T6": {
+      "standard": "DIN EN 573-3",
+      "number": "3.4365",
+      "family": "aluminum",
+      "density_kg_m3": 2810,
+      "E_GPa": 71,
+      "Rp02_MPa": 460,
+      "Rm_MPa": 530,
+      "alpha_1e6_per_K": 23.6,
+      "k_W_mK": 130,
+      "edm_conductive": true
+    },
+    "EN AC-42100-T6": {
+      "standard": "DIN EN 1706",
+      "number": "3.2371",
+      "family": "aluminum_cast",
+      "density_kg_m3": 2680,
+      "E_GPa": 71,
+      "Rp02_MPa": 200,
+      "Rm_MPa": 270,
+      "alpha_1e6_per_K": 21.5,
+      "k_W_mK": 150,
+      "edm_conductive": true
+    },
+    "Ti6Al4V": {
+      "standard": "DIN 17851 / ISO 5832-3",
+      "number": "3.7165",
+      "family": "titanium",
+      "density_kg_m3": 4430,
+      "E_GPa": 114,
+      "Rp02_MPa": 830,
+      "Rm_MPa": 900,
+      "alpha_1e6_per_K": 8.6,
+      "k_W_mK": 6.7,
+      "edm_conductive": true
+    },
+    "CuZn37": {
+      "standard": "EN 1652",
+      "number": "CW508L",
+      "family": "copper_alloy",
+      "density_kg_m3": 8440,
+      "E_GPa": 100,
+      "Rp02_MPa": 140,
+      "Rm_MPa": 320,
+      "alpha_1e6_per_K": 20.5,
+      "k_W_mK": 120,
+      "edm_conductive": true
+    },
+    "POM-C": {
+      "standard": "ISO 29988",
+      "number": "POM-C",
+      "family": "polymer",
+      "density_kg_m3": 1410,
+      "E_GPa": 2.8,
+      "Rp02_MPa": 65,
+      "Rm_MPa": 65,
+      "alpha_1e6_per_K": 110,
+      "k_W_mK": 0.31,
+      "edm_conductive": false
+    },
+    "PA66-GF30": {
+      "standard": "ISO 16396",
+      "number": "PA66-GF30",
+      "family": "polymer_gf",
+      "density_kg_m3": 1360,
+      "E_GPa": 8.5,
+      "Rp02_MPa": 150,
+      "Rm_MPa": 170,
+      "alpha_1e6_per_K": 30,
+      "k_W_mK": 0.3,
+      "edm_conductive": false
+    },
+    "PEEK": {
+      "standard": "ISO 1043",
+      "number": "PEEK",
+      "family": "polymer_ht",
+      "density_kg_m3": 1310,
+      "E_GPa": 3.7,
+      "Rp02_MPa": 95,
+      "Rm_MPa": 95,
+      "alpha_1e6_per_K": 47,
+      "k_W_mK": 0.25,
+      "edm_conductive": false
+    }
+  }
+}

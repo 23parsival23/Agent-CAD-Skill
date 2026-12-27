@@ -1,0 +1,10 @@
+profile: strict
+source_status: POLICY_PRESET
+gate_0_clarify: ask_and_wait_approval
+gate_1_concept: ask_and_wait_approval
+gate_2_calc: ask_before_locking_params
+gate_3_cad_dfm: ask_before_cad_writes
+gate_4_verify: mandatory_always_on
+promote_work_to_release: ask_per_file
+destructive_delete: ask_per_file
+max_consecutive_same_error: 2

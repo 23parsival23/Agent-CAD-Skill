@@ -1,0 +1,2 @@
+# DfA, Wartung (`DIN 31051`), Nachhaltigkeit (`ESPR`) & Kosten
+Teilezahl reduzieren, vertikale Montage, Poka-Yoke, Werkzeug-Hüllvolumen prüfen, Verschleißteile ohne Totaldemontage tauschbar. Qualitatives Kosten-/Losgrößen-Scoring (**keine erfundenen Preise!**; optionale Richtkosten nur mit Nutzer-Kostensätzen). Recycling (`VDI 2243`) und optionaler Digitaler Produktpass (`ESPR (EU) 2024/1781` / AAS).

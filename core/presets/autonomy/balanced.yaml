@@ -1,0 +1,10 @@
+profile: balanced
+source_status: POLICY_PRESET
+gate_0_clarify: ask_only_critical_gaps
+gate_1_concept: summarize_and_confirm_if_ambiguous
+gate_2_calc: auto_execute
+gate_3_cad_dfm: auto_iterate_in_work_dir
+gate_4_verify: mandatory_always_on
+promote_work_to_release: ask_user
+destructive_delete: ask_user
+max_consecutive_same_error: 2

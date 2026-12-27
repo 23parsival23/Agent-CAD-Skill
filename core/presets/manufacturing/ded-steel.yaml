@@ -1,0 +1,12 @@
+preset: ded-steel
+source_status: TYPICAL_STARTING_VALUE
+process: DED/LMD/WAAM
+material: Steel/Inconel/Ti
+min_wall_mm: 3.0
+rec_wall_mm: 6.0
+min_clearance_mm: 2.0
+max_overhang_deg_from_horizontal: 60
+typical_tol_mm: "+-1.0 to +-3.0 (as-built)"
+typical_ra_um: "25-100 (as-built)"
+machining_allowance_mm: 2.0-6.0
+notes: Near-net-shape only; always pair with CNC finishing.

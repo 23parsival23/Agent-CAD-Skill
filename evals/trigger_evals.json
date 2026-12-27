@@ -1,0 +1,19 @@
+{
+  "schema": "agent-cad-skill/trigger-evals/v1",
+  "note": "Seed golden queries to measure skill-trigger precision across all 7 flat skills.",
+  "cases": [
+    {"query": "Design a mounting bracket for a NEMA 23 servo motor with M5 bolts and export STEP", "expected": ["cad-engineering", "cad-parametric-rms"]},
+    {"query": "Check VDI 2230 bolt preload and surface pressure on an aluminum flange", "expected": ["cad-materials-mechanics"]},
+    {"query": "Pick a stainless steel vs titanium alloy for seawater using Ashby index", "expected": ["cad-materials-mechanics"]},
+    {"query": "Convert an STL scan into a robust parametric SolidCraft model using RMS", "expected": ["cad-parametric-rms"]},
+    {"query": "Size a drag chain and hydraulic hose routing along a 1200 mm linear axis", "expected": ["cad-parametric-rms"]},
+    {"query": "Audit this drawing title block for ISO 2768:2026 and ISO 21920 compliance", "expected": ["cad-drawing-gps"]},
+    {"query": "Compute RSS and Monte Carlo axial tolerance stack-up for a bearing groove", "expected": ["cad-drawing-gps"]},
+    {"query": "Run CalculiX mesh convergence and diagnose a fillet corner stress singularity", "expected": ["cad-simulation-fem"]},
+    {"query": "Check natural convection cooling fins and ISO 13732-1 touch temperature", "expected": ["cad-cfd-thermal"]},
+    {"query": "Review this LPBF Ti6Al4V hydraulic manifold for powder escape and machining allowance", "expected": ["cad-dfx-manufacturing"]},
+    {"query": "Check grinding reliefs and plunge-ground shaft seal roughness for a hardened shaft", "expected": ["cad-dfx-manufacturing"]},
+    {"query": "What minimum corner radius and recast-layer note should I put on a wire-EDM die?", "expected": ["cad-dfx-manufacturing"]},
+    {"query": "Assign a PDM part number and open an ECN in Teamcenter", "expected": []}
+  ]
+}

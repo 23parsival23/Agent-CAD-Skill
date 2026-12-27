@@ -1,0 +1,30 @@
+# Design Brief (Gate 0 — copy to project root as `design-brief.yaml`)
+object_name: "mounting bracket"     # plain engineering object name (no PDM/PLM numbering)
+revision_intent: "initial prototype"
+variation_type: AV                  # UV (carryover) | AV (embodiment) | PV (principle)
+batch_size: 1
+demands_F:
+  - id: F1
+    description: "Static load Fx/Fy/Fz with operating factor K_A"
+    value: "TBD"
+    verify: "FKM / hand calc"
+  - id: F2
+    description: "Mating interface and mounting hole pattern"
+    value: "TBD"
+    verify: "B-Rep measure + fit check"
+wishes_W:
+  - id: W1
+    description: "Low mass and single-setup machining"
+    weight: 1
+environment:
+  temp_min_C: 10
+  temp_max_C: 40
+  medium: "dry indoor air"
+  corrosion_class: "C1 (ISO 12944-2)"
+manufacturing:
+  primary_process: "cnc-mill-alu"
+  post_processing: []
+material:
+  preferred: "EN AW-6082-T6"
+  alternatives_allowed: true
+open_questions: []

@@ -1,0 +1,12 @@
+preset: ebm-ti6al4v
+source_status: TYPICAL_STARTING_VALUE
+process: EBM
+material: Ti6Al4V
+min_wall_mm: 1.2
+rec_wall_mm: 2.0
+min_clearance_mm: 0.6
+max_overhang_deg_from_horizontal: 40
+typical_tol_mm: "+-0.20 to +-0.40 (as-built)"
+typical_ra_um: "20-35 (as-built)"
+machining_allowance_mm: 1.5-2.5
+notes: Vacuum hot bed = low stress; avoid narrow tortuous sintered-powder traps.

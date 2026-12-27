@@ -1,0 +1,10 @@
+preset: sheetmetal-alu
+source_status: TYPICAL_STARTING_VALUE
+process: "Sheet Metal (Bending)"
+material: EN AW-5754 / 6061
+min_inside_bend_r_factor: 1.5
+k_factor_air_bend: 0.4
+min_hole_to_bend_factor: 3.0
+min_flange_factor: 4.0
+typical_tol_mm: "+-0.20 to +-0.50"
+notes: "Confirm alloy bendability (6061-T6 cracks easily; prefer 5754/5052)."

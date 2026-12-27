@@ -1,0 +1,2 @@
+# SolidCraft-MCP-Muster
+Zu Session-Beginn immer `list_commands`/`describe_command` abfragen. Flags: `--param-check strict`, `--allow-path <projektordner>`. Riskante Features in atomaren `batch`-Transaktionen mit Rollback kapseln, Flächen per `view.pick`-Ray-Casting selektieren. Pre-1.0-Grenzen beachten: **`STEP AP242`** neben `.sc` archivieren; fehlende FEM-/CAM-/Zeichnungssymbole extern ausleiten.

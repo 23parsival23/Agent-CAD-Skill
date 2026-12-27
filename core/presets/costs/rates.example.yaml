@@ -1,0 +1,8 @@
+preset: user_cost_rates_example
+source_status: UNVERIFIED_PLACEHOLDER
+currency: EUR
+note: Replace null values with your shop/supplier rates before enabling parametric cost estimates.
+machine_hourly_rate_eur_per_h: null
+setup_rate_eur_per_setup: null
+engineering_overhead_factor: null
+material_price_eur_per_kg: null

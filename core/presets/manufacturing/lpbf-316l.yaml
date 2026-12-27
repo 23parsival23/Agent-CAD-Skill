@@ -1,0 +1,12 @@
+preset: lpbf-316l
+source_status: TYPICAL_STARTING_VALUE
+process: LPBF/SLM
+material: "1.4404 (316L)"
+min_wall_mm: 0.8
+rec_wall_mm: 1.5
+min_clearance_mm: 0.35
+max_overhang_deg_from_horizontal: 45
+typical_tol_mm: "+-0.10 to +-0.25 (as-built)"
+typical_ra_um: "6-12 (as-built)"
+machining_allowance_mm: 0.8-1.5
+notes: Stress relief before cut-off; machine threads and sealing lands post-build.

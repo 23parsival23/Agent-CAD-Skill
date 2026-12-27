@@ -1,0 +1,9 @@
+preset: cnc-turn-steel
+source_status: TYPICAL_STARTING_VALUE
+process: CNC Turning
+material: 42CrMo4 / C45 / 1.4404
+max_cantilever_ld: 3.5
+max_boring_ld: 4.0
+typical_tol_mm: IT6-IT9
+typical_ra_um: 0.8-3.2
+notes: "Add DIN 332 center holes for L/D > 4; DIN 509 reliefs at shoulders."

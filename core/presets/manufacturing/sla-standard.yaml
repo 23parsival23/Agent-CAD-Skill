@@ -1,0 +1,11 @@
+preset: sla-standard
+source_status: TYPICAL_STARTING_VALUE
+process: SLA/MSLA/DLP
+material: Engineering/Tough Resin
+min_wall_mm: 0.8
+rec_wall_mm: 1.5
+min_clearance_mm: 0.2
+max_overhang_deg_from_vertical: 45
+typical_tol_mm: "+-0.10 to +-0.25"
+typical_ra_um: 1.6-6.3
+notes: "Hollow thick parts with >=2 drain/vent holes (dia 3-5 mm); mind creep and UV aging."

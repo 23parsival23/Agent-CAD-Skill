@@ -1,0 +1,11 @@
+preset: cnc-5axis-complex
+source_status: TYPICAL_STARTING_VALUE
+process: "CNC Milling (5-axis)"
+material: Alu / Steel / Ti
+min_wall_mm: 1.0
+rec_wall_mm: 2.0
+max_pocket_depth_to_tool_d: 5
+min_internal_corner_r_factor: 1.1
+typical_tol_mm: "+-0.025 to +-0.08"
+typical_ra_um: 0.4-1.6
+notes: Check tool-holder clearance and single-setup datum continuity.

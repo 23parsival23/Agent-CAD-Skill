@@ -1,0 +1,10 @@
+preset: sheetmetal-steel
+source_status: TYPICAL_STARTING_VALUE
+process: "Sheet Metal (Bending)"
+material: DC01 / S235 / 1.4301
+min_inside_bend_r_factor: 1.0
+k_factor_air_bend: 0.38
+min_hole_to_bend_factor: 2.5
+min_flange_factor: 4.0
+typical_tol_mm: "+-0.20 to +-0.50"
+notes: "Add corner bend reliefs; export 1:1 DXF with CUT/ENGRAVE/BEND layers."

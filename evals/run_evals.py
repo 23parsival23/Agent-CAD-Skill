@@ -32,6 +32,8 @@ SKILL_KEYWORDS = {
     "cad-simulation-fem": {"calculix", "fea", "fem", "mesh", "convergence", "singularity", "fillet", "defeature", "c3d10", "gmsh", "quadratic", "reaction", "forces", "hand", "calculations", "pretension", "contact", "pylife", "fatigue", "hotspot", "stress", "simulation"},
     "cad-cfd-thermal": {"convection", "cooling", "fins", "13732-1", "touch", "temperature", "pipe", "pressure", "drop", "npsh", "cavitation", "coolprop", "manifold", "cross-drilled", "bleed", "drain", "vacuum", "virtual", "leaks", "openfoam", "foamlib", "checkmesh", "cold", "plate", "thermal", "cfd", "fluid"},
     "cad-dfx-manufacturing": {"lpbf", "ti6al4v", "powder", "escape", "machining", "allowance", "grinding", "reliefs", "plunge-ground", "roughness", "edm", "wire-edm", "recast", "recast-layer", "cnc", "milling", "pocket", "fdm", "overhang", "teardrop", "heat-set", "sla", "resin", "hollow", "sheet", "metal", "k-factor", "bend", "dxf", "casting", "heuvers", "8062-3", "rmag", "injection", "molding", "rib", "20457", "weld", "5817", "throat", "anodizing", "coating", "masking", "hybrid", "process", "chain", "dogbone", "plywood", "kicad", "pcb", "dfa", "poka-yoke", "31051", "espr", "dpp"},
+    "cad-engineering-audit": {"audit", "cad-engineering-audit", "decompose", "weaknesses", "critique", "full", "comprehensive", "german", "engineer", "feedback", "existing", "improvements"},
+    "cad-engineering-bom": {"bom", "cad-engineering-bom", "bill", "materials", "cost", "breakdown", "sourcing", "single-source", "lead-time", "make-or-buy", "procurement", "supplier"},
 }
 
 

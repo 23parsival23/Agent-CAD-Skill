@@ -16,7 +16,7 @@
 5. **Reine Ingenieursbegriffe (kein PDM/PLM):** Bauteile heißen `bracket`/`Halter`, `angle`/`Winkel`, `plate`/`Platte`, `housing`/`Gehäuse` usw. PDM/PLM bleibt ein eigener Begleit-Skill.
 6. **Ehrliche Datenstatus-Kennzeichnung:** Kein Raten von Normmaßen — Tabellenwerte sind getaggt (`CALCULATED`, `TYPICAL_STARTING_VALUE`, `REFERENCE_TEMPLATE`, `UNVERIFIED_PLACEHOLDER`).
 
-## Die 7 Skills (Deutsche Spiegelung unter `locales/de/`)
+## Die 9 Skills (Deutsche Spiegelung unter `locales/de/`)
 
 - `cad-engineering` — Orchestrator (VDI 2221/2206 Gates 0–4, Autonomie, Endprüfung, Release-Paket)
 - `cad-materials-mechanics` — Werkstoffe (DIN EN), FKM, Knicken, VDI 2230, Maschinenelemente (Antrieb, Dichtungen, Federn, Linearachsen)
@@ -25,6 +25,8 @@
 - `cad-simulation-fem` — Defeaturing, Gmsh/CalculiX-Workflow, Konvergenz & Singularitäten, Handrechnungs-Abgleich
 - `cad-cfd-thermal` — VDI-Wärmeatlas 1D, ISO 13732-1, Manifolds, Kühlung, OpenFOAM/foamlib
 - `cad-dfx-manufacturing` — Sehr ausführliche DFM-Module (bestimmte/unbestimmte Schneide, EDM, Polymer- & Metall-AM, Blech, Guss, Spritzguss, Schweißen/Fügen, Oberfläche/Wärmebehandlung, Prozessketten, Holz/ECAD) + DfA/Service/ESPR/Kosten
+- `cad-engineering-audit` — Vollständiges 6-Stufen-Audit einer bestehenden Konstruktion über alle Sub-Skills mit konstruktiven Verbesserungen (`/cad-engineering-audit`)
+- `cad-engineering-bom` — Ausführliche technische Stückliste (BOM), Make-or-Buy-, Kostentreiber- & Quellenrisiko-Analyse ohne erfundene Preise (`/cad-engineering-bom`)
 
 ## Installation als Antigravity-Plug-in (1 Karte für alle Remote-VMs)
 

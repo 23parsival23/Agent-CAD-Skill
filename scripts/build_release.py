@@ -68,22 +68,23 @@ def build_ssot_bundle(version: str, out_dir: pathlib.Path) -> dict:
 
 
 def build_antigravity_plugin(version: str, out_dir: pathlib.Path) -> dict:
-    """Build a native Antigravity plugin ZIP (plugin.json + skills/) for single-card UI upload."""
+    """Build a self-contained Antigravity plugin ZIP (plugin.json + skills/ + core/)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     zip_name = f"agent-cad-skill-antigravity-plugin-{version}.zip"
     zip_path = out_dir / zip_name
     manifest = ROOT / "adapters" / "gemini-antigravity" / "plugin.json"
-    skills_root = ROOT / "skills"
     file_count = 0
 
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         zf.write(manifest, "agent-cad-skill/plugin.json")
         file_count += 1
-        for p in sorted(skills_root.rglob("*")):
-            if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc":
-                arc = f"agent-cad-skill/skills/{p.relative_to(skills_root)}"
-                zf.write(p, arc)
-                file_count += 1
+        for folder in ("skills", "core"):
+            src_root = ROOT / folder
+            for p in sorted(src_root.rglob("*")):
+                if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc":
+                    arc = f"agent-cad-skill/{folder}/{p.relative_to(src_root)}"
+                    zf.write(p, arc)
+                    file_count += 1
 
     sha_path, digest = _write_sha256(zip_path)
     return {

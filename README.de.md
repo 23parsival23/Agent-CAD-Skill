@@ -32,7 +32,7 @@
 python3 scripts/build_release.py --version v0.2.0 --target antigravity-plugin --out-dir dist
 ```
 
-Anschließend `dist/agent-cad-skill-antigravity-plugin-v0.2.0.zip` in Antigravity unter **Plug-ins → Installiert → + Erstellen** hochladen. Alle 7 CAD-Skills erscheinen dann als **eine einzige an-/abschaltbare Karte `agent-cad-skill`** und werden automatisch über **Antigravity Remote** synchronisiert.
+Anschließend `dist/agent-cad-skill-antigravity-plugin-v0.2.0.zip` in Antigravity unter **Plug-ins → Installiert → + Erstellen** hochladen. Das Bundle enthält `plugin.json`, alle 7 CAD-Skills **sowie `core/`** (Rechner, Presets, Normdaten, Contracts) als **eine einzige an-/abschaltbare Karte `agent-cad-skill`**, die automatisch über **Antigravity Remote** synchronisiert wird.
 
 ## Validierung
 

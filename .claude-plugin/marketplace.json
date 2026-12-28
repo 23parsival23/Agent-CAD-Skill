@@ -7,8 +7,8 @@
     {
       "name": "agent-cad-skill",
       "source": "./adapters/claude-code",
-      "description": "Token-lean mechanical CAD engineering skill suite (VDI 2221/2206, FKM, VDI 2230, ISO 281, ISO-GPS 2026, DFM, SolidCraft MCP, Measure-then-Claim).",
-      "version": "0.1.0",
+      "description": "Token-lean mechanical CAD engineering skill suite combining German engineering methodology (VDI 2221/2206, FKM, VDI 2230, ISO 281, ISO-GPS 2026) with 9 flat, progressive-disclosure skills and deterministic stdlib calculators. Covers end-to-end part design, DFM, FEA/CFD, full design audits, and engineering BOM analysis with CAD MCP/API backend support. Enforces mandatory Measure-then-Claim verification before reporting any design complete.",
+      "version": "0.3.0",
       "license": "MIT OR Apache-2.0"
     }
   ]

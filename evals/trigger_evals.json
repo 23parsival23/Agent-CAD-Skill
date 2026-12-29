@@ -2,6 +2,10 @@
   "schema": "agent-cad-skill/trigger-evals/v1",
   "note": "Golden trigger queries across all 7 skills plus negative out-of-scope cases.",
   "cases": [
+    {"query": "Run /cad-product-design to review proportions, form language, and CMF of this housing", "expected": ["cad-product-design"]},
+    {"query": "Evaluate this enclosure with the medtech-hygienic preset and VDI 3400 matte texture options", "expected": ["cad-product-design"]},
+    {"query": "Consolidate and blend these brackets into a smooth 3D-printed form with minimum cost", "expected": ["cad-product-design"]},
+    {"query": "Create A/B/C product design options with ISO 3864 safety colors and circular-modular disassembly", "expected": ["cad-product-design"]},
     {"query": "Design a mounting bracket for a NEMA 23 servo motor with M5 bolts and export STEP", "expected": ["cad-engineering", "cad-parametric-rms"]},
     {"query": "Review this complete housing assembly from requirements to release package", "expected": ["cad-engineering"]},
     {"query": "Run a VDI 2221 concept comparison and DFMEA for a new fixture", "expected": ["cad-engineering"]},

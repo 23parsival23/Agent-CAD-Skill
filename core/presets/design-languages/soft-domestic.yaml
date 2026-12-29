@@ -1,0 +1,12 @@
+id: soft-domestic
+family: consumer_domestic_materiality
+source_status: TYPICAL_STARTING_VALUE
+references: "Sonos / Bang & Olufsen / Muji"
+form_language: "Warm approachable volumes, fabric-wrapped zones, hidden technical vents and subtle diffusers."
+cmf_palette: "Warm off-whites, muted greys, natural wood, woven textiles, soft monochrome accents."
+surface_finish: "Matte soft-touch or fine mineral polymer, acoustic textile, brushed/anodized trim."
+fastener_strategy: "Completely hidden under fabric, rubber feet, or snap-in base covers."
+gap_flush_mm: "0.5-1.0"
+consolidation_bias: "High - calm monolithic outer skin hiding internal chassis complexity."
+safety_rule: "Never override ISO 3864 / ISO 7010 safety colors."
+min_effort_rule: "Apply cheap high-leverage edits (radii, alignment, gaps, finish) before costly redesigns."

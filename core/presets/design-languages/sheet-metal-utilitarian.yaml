@@ -1,0 +1,12 @@
+id: sheet-metal-utilitarian
+family: manufacturing_circular
+source_status: TYPICAL_STARTING_VALUE
+references: "Tooling-free low-volume sheet-metal enclosures"
+form_language: "Crisp bent profiles, honest bend radii, visible corner reliefs, functional punched vent patterns."
+cmf_palette: "Powder-coated neutral RAL tones or brushed stainless/raw aluminum."
+surface_finish: "Fine-texture powder coat, brushed grain, or raw laser-cut/deburred metal."
+fastener_strategy: "PEM clinch nuts, captive screws, rivets, and accessible flange seams."
+gap_flush_mm: "1.0-2.0"
+consolidation_bias: "High within single flat pattern - fold integrated brackets/tabs to cut weld/bolt count."
+safety_rule: "Never override ISO 3864 / ISO 7010 safety colors."
+min_effort_rule: "Apply cheap high-leverage edits (radii, alignment, gaps, finish) before costly redesigns."

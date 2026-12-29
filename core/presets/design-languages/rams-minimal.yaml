@@ -1,0 +1,12 @@
+id: rams-minimal
+family: classics_industrial
+source_status: TYPICAL_STARTING_VALUE
+references: "Dieter Rams / Braun / Vitsoe (10 Principles for Good Design)"
+form_language: "Quiet rectilinear volumes with subtle uniform corner radii; zero decorative clutter."
+cmf_palette: "Off-white/light grey matte base, dark graphite controls, restrained single functional accent."
+surface_finish: "Fine matte powder coat or VDI 3400 18-24; satin anodized aluminum."
+fastener_strategy: "Flush, recessed, or neatly aligned minimal fasteners."
+gap_flush_mm: "0.8-1.2"
+consolidation_bias: "High - merge redundant brackets and keep honest monolithic blocks."
+safety_rule: "Never override ISO 3864 / ISO 7010 safety colors."
+min_effort_rule: "Apply cheap high-leverage edits (radii, alignment, gaps, finish) before costly redesigns."

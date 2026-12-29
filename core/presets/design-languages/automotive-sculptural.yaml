@@ -1,0 +1,12 @@
+id: automotive-sculptural
+family: expressive_dynamic
+source_status: TYPICAL_STARTING_VALUE
+references: "E-mobility / high-end sculpted hardware"
+form_language: "Taut flowing surfaces, crisp character/light-catcher lines, strong directional stance, flush transitions."
+cmf_palette: "Deep metallic/satin body tones, dark glossy or satin contrast aero trim, fine light signature."
+surface_finish: "Class-A smooth molded/painted exterior contrasted with matte textured functional lower zones."
+fastener_strategy: "Fully concealed exterior fasteners; flush aerodynamically clean panel seams."
+gap_flush_mm: "0.5-1.0 (consistent parallel gaps)"
+consolidation_bias: "High - swept multi-surface shells integrating ducts, mounts, and aerodynamic fairings."
+safety_rule: "Never override ISO 3864 / ISO 7010 safety colors."
+min_effort_rule: "Apply cheap high-leverage edits (radii, alignment, gaps, finish) before costly redesigns."

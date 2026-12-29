@@ -1,7 +1,7 @@
 {
   "name": "agent-cad-skill",
   "version": "0.3.0",
-  "description": "Token-lean mechanical CAD engineering skill suite combining German engineering methodology (VDI 2221/2206, FKM, VDI 2230, ISO 281, ISO-GPS 2026) with 9 flat, progressive-disclosure skills and deterministic stdlib calculators. Covers end-to-end part design, DFM, FEA/CFD, full design audits, and engineering BOM analysis with CAD MCP/API backend support. Enforces mandatory Measure-then-Claim verification before reporting any design complete.",
+  "description": "Token-lean mechanical CAD engineering skill suite combining German engineering methodology (VDI 2221/2206, FKM, VDI 2230, ISO 281, ISO-GPS 2026) with 10 flat, progressive-disclosure skills and deterministic stdlib calculators. Covers end-to-end part design, DFM, FEA/CFD, full design audits, engineering BOM analysis, and industrial product design (CMF, 17 style presets) with CAD MCP/API backend support. Enforces mandatory Measure-then-Claim verification before reporting any design complete.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Agent CAD Skill Contributors",

@@ -1,0 +1,12 @@
+id: faceted-stealth
+family: expressive_dynamic
+source_status: TYPICAL_STARTING_VALUE
+references: "Modern powertools / drones / e-mobility components"
+form_language: "Sharp chamfers, taut polygonal facets, aggressive shadow lines, exposed cooling fins."
+cmf_palette: "Matte dark charcoal/black, gunmetal anodized trim, selective sharp metallic or accent highlights."
+surface_finish: "Fine bead-blast matte anodize or VDI 3400 21-27 with crisp machined edge breaks."
+fastener_strategy: "Flush black-oxide or dark Torx fasteners seated in chamfered pockets."
+gap_flush_mm: "0.5-1.2"
+consolidation_bias: "High - merge heatsink fins and structural facets into single CNC/cast/AM bodies."
+safety_rule: "Never override ISO 3864 / ISO 7010 safety colors."
+min_effort_rule: "Apply cheap high-leverage edits (radii, alignment, gaps, finish) before costly redesigns."

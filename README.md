@@ -117,8 +117,9 @@ flowchart TD
 | [`cad-simulation-fem`](./skills/cad-simulation-fem/SKILL.md) | 40 | ~95 tok | Defeaturing, Gmsh/CalculiX workflow, convergence & singularity triage, hand-calc check (`context: fork`-ready) |
 | [`cad-cfd-thermal`](./skills/cad-cfd-thermal/SKILL.md) | 39 | ~87 tok | VDI Heat Atlas 1D sizing, ISO 13732-1 touch temp, manifolds, cooling, OpenFOAM/foamlib (`context: fork`-ready) |
 | [`cad-dfx-manufacturing`](./skills/cad-dfx-manufacturing/SKILL.md) | 50 | ~102 tok | Detailed DFM (defined/undefined cutting, EDM, polymer & metal AM, sheet metal, casting, molding, welding, surface/heat treat, process chains, wood/ECAD) + DfA/ESPR/cost |
-| [`cad-engineering-audit`](./skills/cad-engineering-audit/SKILL.md) | — | on-demand | Full 6-pass read-only audit across all peer skills with constructive senior German engineer feedback (`/cad-engineering-audit`) |
-| [`cad-engineering-bom`](./skills/cad-engineering-bom/SKILL.md) | — | on-demand | Detailed engineering BOM, make-vs-buy, cost-driver & sourcing risk analysis without invented prices (`/cad-engineering-bom`) |
+| [`cad-engineering-audit`](./skills/cad-engineering-audit/SKILL.md) | 54 | ~110 tok | Full 6-pass read-only audit across all peer skills with constructive senior German engineer feedback (`/cad-engineering-audit`) |
+| [`cad-engineering-bom`](./skills/cad-engineering-bom/SKILL.md) | 41 | ~89 tok | Detailed engineering BOM, make-vs-buy, cost-driver & sourcing risk analysis without invented prices (`/cad-engineering-bom`) |
+| [`cad-product-design`](./skills/cad-product-design/SKILL.md) | 53 | ~129 tok | Industrial/product design review, 17 style presets, CMF (VDI 3400, ISO 3864), part consolidation & A/B/C options (`/cad-product-design`) |
 
 ---
 

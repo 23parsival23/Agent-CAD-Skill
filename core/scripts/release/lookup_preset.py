@@ -14,7 +14,7 @@ from _yaml_lite import load_yaml_file  # noqa: E402
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Look up a single CAD preset.")
-    parser.add_argument("--category", choices=["manufacturing", "autonomy", "costs"], help="Preset category")
+    parser.add_argument("--category", choices=["manufacturing", "autonomy", "costs", "design-languages"], help="Preset category")
     parser.add_argument("--name", help="Preset name without .yaml")
     parser.add_argument("--list", action="store_true", help="List available presets")
     args = parser.parse_args()

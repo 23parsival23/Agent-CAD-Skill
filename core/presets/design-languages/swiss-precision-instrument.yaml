@@ -1,0 +1,12 @@
+id: swiss-precision-instrument
+family: industry_lab_special
+source_status: TYPICAL_STARTING_VALUE
+references: "Leica / Mettler Toledo / Rohde & Schwarz"
+form_language: "Fine-mechanical authority, crisp concentric dials, balanced low-profile proportions."
+cmf_palette: "Low-glare matte black/dark graphite, brushed stainless/anodized dials, high-contrast white/amber scales."
+surface_finish: "Fine knurling on grips, laser-engraved scales, micro-blasted non-reflective dark anodizing."
+fastener_strategy: "Precision flush/countersunk fasteners with symmetrical placement."
+gap_flush_mm: "0.3-0.8"
+consolidation_bias: "Medium-High - rigid single-piece instrument chassis for stability."
+safety_rule: "Never override ISO 3864 / ISO 7010 safety colors."
+min_effort_rule: "Apply cheap high-leverage edits (radii, alignment, gaps, finish) before costly redesigns."

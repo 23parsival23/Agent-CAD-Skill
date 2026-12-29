@@ -1,0 +1,12 @@
+id: aerospace-lightweight
+family: industry_lab_special
+source_status: TYPICAL_STARTING_VALUE
+references: "Drones / lightweight high-performance mechanics"
+form_language: "Topology-optimized load paths, visible pocketed CNC ribs or carbon weave, zero parasitic mass."
+cmf_palette: "Raw anodized aluminum, matte titanium, or exposed carbon with minimal weight-free markings."
+surface_finish: "As-machined precision finish or clear/matte anodized; LPBF shot-peened where printed."
+fastener_strategy: "Minimum count, lightweight titanium/alloy fasteners matched strictly to load path."
+gap_flush_mm: "0.5-1.0"
+consolidation_bias: "Very High - aggressive AM/CNC integration merging brackets directly along stress lines."
+safety_rule: "Never override ISO 3864 / ISO 7010 safety colors."
+min_effort_rule: "Apply cheap high-leverage edits (radii, alignment, gaps, finish) before costly redesigns."

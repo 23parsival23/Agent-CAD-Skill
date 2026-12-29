@@ -1,0 +1,12 @@
+id: friendly-cobot
+family: industry_lab_special
+source_status: TYPICAL_STARTING_VALUE
+references: "Franka Robotics / KUKA LBR iiwa"
+form_language: "Organic rounded contours, pinch-free joint transitions, approachable calm silhouettes."
+cmf_palette: "Soft light grey / white matte shells with calm translucent status light rings instead of harsh warning stripes."
+surface_finish: "Smooth satin polymer or fine powder coat; zero sharp edges on human-reachable faces."
+fastener_strategy: "Hidden under flush service covers for smooth tactile contact."
+gap_flush_mm: "0.5-1.2 (pinch-safe)"
+consolidation_bias: "High - smooth molded or AM fairings blending over structural joints."
+safety_rule: "Never override ISO 3864 / ISO 7010 safety colors."
+min_effort_rule: "Apply cheap high-leverage edits (radii, alignment, gaps, finish) before costly redesigns."

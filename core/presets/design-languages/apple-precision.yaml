@@ -1,0 +1,12 @@
+id: apple-precision
+family: classics_industrial
+source_status: TYPICAL_STARTING_VALUE
+references: "Apple Accessory Design Guidelines (public PDF)"
+form_language: "Monolithic continuous geometry, tangent/G2-like edge transitions, balanced radial symmetry."
+cmf_palette: "Natural/space-grey bead-blasted aluminum, neutral matte accents, zero loud hues."
+surface_finish: "Bead-blasted anodized aluminum, precision chamfered highlights, low-glare matte."
+fastener_strategy: "Hidden or deeply recessed; zero visible clutter on primary faces."
+gap_flush_mm: "0.3-0.7"
+consolidation_bias: "High - unibody CNC or tightly integrated molded shells."
+safety_rule: "Never override ISO 3864 / ISO 7010 safety colors."
+min_effort_rule: "Apply cheap high-leverage edits (radii, alignment, gaps, finish) before costly redesigns."

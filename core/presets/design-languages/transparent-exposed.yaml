@@ -1,0 +1,12 @@
+id: transparent-exposed
+family: consumer_domestic_materiality
+source_status: TYPICAL_STARTING_VALUE
+references: "Nothing / classic Clear-Tech editions"
+form_language: "Inner layout as primary visual art: symmetric PCB, clean cable channels, framed standoffs."
+cmf_palette: "Clear or smoked translucent shell over matte black/white/silver internals with minimal accent dots."
+surface_finish: "Optically clear/frosted polycarbonate or SLA clear resin; clean matte internal surfaces."
+fastener_strategy: "Symmetrical exposed standoffs and crisp color-matched screws integrated into composition."
+gap_flush_mm: "0.5-1.0"
+consolidation_bias: "Medium - integrate light guides and cable clips into transparent housings."
+safety_rule: "Never override ISO 3864 / ISO 7010 safety colors."
+min_effort_rule: "Apply cheap high-leverage edits (radii, alignment, gaps, finish) before costly redesigns."

@@ -1,0 +1,12 @@
+id: circular-modular
+family: manufacturing_circular
+source_status: TYPICAL_STARTING_VALUE
+references: "Fairphone / Framework"
+form_language: "Clear modular bays, intuitive disassembly cues, embossed recycling codes and tool icons."
+cmf_palette: "Unpainted mono-materials (natural polymers/metals), calm neutral tones with subtle swap-point cues."
+surface_finish: "Unpainted textured VDI 3400 24-30 or raw anodized metal for easy refurbishment/recycling."
+fastener_strategy: "Uniform single-drive standard screws instead of glue, permanent rivets, or fragile snaps."
+gap_flush_mm: "0.8-1.5"
+consolidation_bias: "Low-Medium - consolidate within each replaceable module, keep wear modules cleanly separable."
+safety_rule: "Never override ISO 3864 / ISO 7010 safety colors."
+min_effort_rule: "Apply cheap high-leverage edits (radii, alignment, gaps, finish) before costly redesigns."

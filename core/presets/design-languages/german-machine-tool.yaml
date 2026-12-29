@@ -1,0 +1,12 @@
+id: german-machine-tool
+family: classics_industrial
+source_status: TYPICAL_STARTING_VALUE
+references: "Festo / Trumpf / German mechanical engineering"
+form_language: "Structured modular frame, clear functional zoning (structure vs control vs service)."
+cmf_palette: "RAL 7035 light grey / RAL 7016 anthracite base with subtle brand accent; ISO 3864 safety kept distinct."
+surface_finish: "Fine-structure matte powder coat (resistant to oil, coolant, and wiping)."
+fastener_strategy: "Standardized ISO/DIN fasteners aligned on grids with clear wrench clearance."
+gap_flush_mm: "1.0-2.5"
+consolidation_bias: "Medium - consolidate non-wear brackets; keep service panels removable."
+safety_rule: "Never override ISO 3864 / ISO 7010 safety colors."
+min_effort_rule: "Apply cheap high-leverage edits (radii, alignment, gaps, finish) before costly redesigns."

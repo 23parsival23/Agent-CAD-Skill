@@ -1,0 +1,12 @@
+id: medtech-hygienic
+family: industry_lab_special
+source_status: TYPICAL_STARTING_VALUE
+references: "Siemens Healthineers / Draeger"
+form_language: "Seamless cleanable shells, generous soft inner radii, zero dirt traps or sharp crevices."
+cmf_palette: "Warm off-white / light grey matte with clear color coding between patient-contact and operator zones."
+surface_finish: "Disinfectant-resistant satin/matte VDI 3400 18-24 or medical coating; sealed seams."
+fastener_strategy: "Concealed fasteners or flush hygienic caps; avoid exposed socket heads in wash zones."
+gap_flush_mm: "0.5-1.0 (gasket-sealed where needed)"
+consolidation_bias: "High - merge covers and brackets to eliminate crevices and joints."
+safety_rule: "Never override ISO 3864 / ISO 7010 safety colors."
+min_effort_rule: "Apply cheap high-leverage edits (radii, alignment, gaps, finish) before costly redesigns."

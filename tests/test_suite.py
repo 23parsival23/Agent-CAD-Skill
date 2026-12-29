@@ -292,7 +292,7 @@ END-ISO-10303-21;
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         data = json.loads(proc.stdout)
         self.assertEqual(data["status"], "PASS")
-        self.assertEqual(data["skill_count"], 9)
+        self.assertEqual(data["skill_count"], 10)
 
 
 if __name__ == "__main__":

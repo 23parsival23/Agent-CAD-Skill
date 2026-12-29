@@ -1,0 +1,12 @@
+id: retro-instrument-80s
+family: expressive_dynamic
+source_status: TYPICAL_STARTING_VALUE
+references: "Cassette futurism / classic synthesizers & bench instruments"
+form_language: "Sloped control consoles, recessed display bezels, stepped blocks, tactile toggle/button banks."
+cmf_palette: "Warm grey / putty beige chassis, dark charcoal fascia, muted primary accent keys (amber/red/blue)."
+surface_finish: "Textured matte VDI 3400 24-30, silkscreened technical legends, satin anodized bezels."
+fastener_strategy: "Honest side/front mounting screws aligned with rack/panel geometry."
+gap_flush_mm: "0.8-1.5"
+consolidation_bias: "Low-Medium - clear distinct faceplates, bezels, and chassis boxes."
+safety_rule: "Never override ISO 3864 / ISO 7010 safety colors."
+min_effort_rule: "Apply cheap high-leverage edits (radii, alignment, gaps, finish) before costly redesigns."

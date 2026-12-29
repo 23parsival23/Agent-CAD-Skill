@@ -1,0 +1,12 @@
+id: te-industrial-honest
+family: classics_industrial
+source_status: TYPICAL_STARTING_VALUE
+references: "Teenage Engineering (Constraints as Aesthetic)"
+form_language: "Crisp geometric slabs, exposed structure, honest flat planes with sharp intentional accents."
+cmf_palette: "Raw anodized aluminum or true black paired with high-visibility functional orange/yellow."
+surface_finish: "Raw/brushed/anodized metal, matte tactile plastics, monospaced engraved legends."
+fastener_strategy: "Exposed uniform hex/Torx fasteners treated as rhythmic visual elements."
+gap_flush_mm: "0.5-1.0"
+consolidation_bias: "Medium - merge inner structure while celebrating honest visible assembly."
+safety_rule: "Never override ISO 3864 / ISO 7010 safety colors."
+min_effort_rule: "Apply cheap high-leverage edits (radii, alignment, gaps, finish) before costly redesigns."

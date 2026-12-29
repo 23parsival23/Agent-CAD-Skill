@@ -1,0 +1,12 @@
+id: rugged-field-ready
+family: industry_lab_special
+source_status: TYPICAL_STARTING_VALUE
+references: "Hilti / Fluke / Pelican"
+form_language: "Protective elastomer corner bumpers, structural stiffening/grip ribs, robust drop-resistant stance."
+cmf_palette: "Dark charcoal core with high-visibility safety/loss-prevention accents (red/yellow/orange)."
+surface_finish: "Coarse matte VDI 3400 30-36, textured TPE overmold grip, sealed captive port caps."
+fastener_strategy: "Recessed captive stainless fasteners protected from impact."
+gap_flush_mm: "1.0-2.0 (perimeter seal protected)"
+consolidation_bias: "Medium-High - integrate structural ribs and protective shrouds."
+safety_rule: "Never override ISO 3864 / ISO 7010 safety colors."
+min_effort_rule: "Apply cheap high-leverage edits (radii, alignment, gaps, finish) before costly redesigns."

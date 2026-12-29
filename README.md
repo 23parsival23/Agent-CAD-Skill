@@ -1,6 +1,10 @@
+<p align="left">
+  <img src="./assets/logo.svg" alt="Agent CAD Skill logo" width="88" height="88" />
+</p>
+
 # Agent CAD Skill
 
-![Version](https://img.shields.io/badge/release-v0.1.0-blue)
+![Version](https://img.shields.io/badge/release-v0.3.0-blue)
 ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-green)
 ![Standard](https://img.shields.io/badge/standard-agentskills.io-informational)
 ![Startup Tokens](https://img.shields.io/badge/startup%20cost-~660%20tokens-brightgreen)

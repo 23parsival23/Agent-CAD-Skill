@@ -16,6 +16,8 @@ INCLUDE_PATHS = [
     "SECURITY.md",
     "TEST_MATRIX.md",
     "pyproject.toml",
+    "plugin.json",
+    "assets",
     ".claude-plugin",
     "skills",
     "core",
@@ -68,7 +70,7 @@ def build_ssot_bundle(version: str, out_dir: pathlib.Path) -> dict:
 
 
 def build_antigravity_plugin(version: str, out_dir: pathlib.Path) -> dict:
-    """Build a self-contained Antigravity plugin ZIP (plugin.json + skills/ + core/)."""
+    """Build a self-contained Antigravity plugin ZIP (plugin.json + assets/ + skills/ + core/)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     zip_name = f"agent-cad-skill-antigravity-plugin-{version}.zip"
     zip_path = out_dir / zip_name
@@ -78,7 +80,7 @@ def build_antigravity_plugin(version: str, out_dir: pathlib.Path) -> dict:
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         zf.write(manifest, "agent-cad-skill/plugin.json")
         file_count += 1
-        for folder in ("skills", "core"):
+        for folder in ("assets", "skills", "core"):
             src_root = ROOT / folder
             for p in sorted(src_root.rglob("*")):
                 if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc":

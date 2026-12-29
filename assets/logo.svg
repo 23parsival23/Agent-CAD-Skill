@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title desc">
+  <title id="title">Agent CAD Skill Logo</title>
+  <desc>Blue isometric wireframe CAD cube with white vertex nodes, subtle dimension ticks, and an amber target node on the top face.</desc>
+  <defs>
+    <radialGradient id="amber-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.55" />
+      <stop offset="65%" stop-color="#f59e0b" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="amber-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#ea580c" />
+    </linearGradient>
+    <linearGradient id="cube-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#1d56d8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle diagonal CAD tick marks along upper-right edge -->
+  <g stroke="#7c8da6" stroke-width="3.2" stroke-linecap="round">
+    <line x1="77" y1="25.5" x2="84.5" y2="18.5" />
+    <line x1="91" y1="33.5" x2="98.5" y2="26.5" />
+  </g>
+
+  <!-- Dark navy cube interior -->
+  <polygon points="64,18 104,41 104,87 64,110 24,87 24,41" fill="#0b1628" />
+
+  <!-- Subtle face depth shading -->
+  <polygon points="64,18 104,41 64,64 24,41" fill="#10203a" opacity="0.55" />
+  <polygon points="24,41 64,64 64,110 24,87" fill="#091323" opacity="0.6" />
+  <polygon points="104,41 64,64 64,110 104,87" fill="#0c1a30" opacity="0.45" />
+
+  <!-- Isometric wireframe edges -->
+  <g fill="none" stroke="url(#cube-blue)" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+    <polygon points="64,18 104,41 104,87 64,110 24,87 24,41" />
+    <polyline points="24,41 64,64 104,41" />
+    <line x1="64" y1="64" x2="64" y2="110" />
+  </g>
+
+  <!-- Hollow white-ringed vertex nodes (left, right, bottom) -->
+  <g fill="#0b1628" stroke="#f8fafc" stroke-width="3.2">
+    <circle cx="24" cy="41" r="6.8" />
+    <circle cx="104" cy="41" r="6.8" />
+    <circle cx="64" cy="110" r="6.8" />
+  </g>
+
+  <!-- Glowing amber target node on top face -->
+  <circle cx="64" cy="41" r="19" fill="url(#amber-glow)" />
+  <circle cx="64" cy="41" r="13.2" fill="url(#amber-ring)" />
+  <circle cx="64" cy="41" r="8.4" fill="#f8fafc" />
+  <circle cx="64" cy="41" r="4.0" fill="#f59e0b" />
+</svg>

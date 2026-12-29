@@ -1,6 +1,7 @@
 interface:
   display_name: "Agent CAD Skill"
-  short_description: "Token-lean mechanical CAD engineering suite (VDI 2221, ISO-GPS 2026, DFM, Measure-then-Claim)"
+  short_description: "Token-lean mechanical CAD engineering skill suite (VDI 2221/2206, FKM, VDI 2230, ISO 281, ISO-GPS 2026, DFM, audit, BOM, Measure-then-Claim)."
+  default_prompt: "Use $cad-engineering to design, audit, or analyze mechanical CAD parts with deterministic stdlib calculators and Measure-then-Claim verification."
 policy:
   allow_implicit_invocation: true
 dependencies:

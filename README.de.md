@@ -1,3 +1,7 @@
+<p align="left">
+  <img src="./assets/logo.svg" alt="Agent CAD Skill Logo" width="88" height="88" />
+</p>
+
 # Agent CAD Skill (Deutsche Übersicht)
 
 > **Hinweis:** Die **englische Fassung** unter [`skills/`](./skills/) und [`core/`](./core/) ist die führende **Single Source of Truth (SSOT)** für Releases und Agent-Adapter.  

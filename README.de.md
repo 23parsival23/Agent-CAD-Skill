@@ -11,7 +11,7 @@
 
 ## Leitprinzipien
 
-1. **Minimaler Tokenverbrauch:** Flache Suite aus 7 gleichberechtigten Skills (nur 1 Ebene tief). Jede `SKILL.md` bleibt ≤ 200 Zeilen; Startup-Overhead insgesamt ~700–770 Tokens. Der Agent öffnet immer nur die einzelne `references/`-Datei, die gerade relevant ist.
+1. **Minimaler Tokenverbrauch:** Flache Suite aus 10 gleichberechtigten Skills (nur 1 Ebene tief). Jede `SKILL.md` bleibt ≤ 200 Zeilen; Startup-Overhead insgesamt ~988 Tokens. Der Agent öffnet immer nur die einzelne `references/`-Datei, die gerade relevant ist.
 2. **Tools rechnen, das Modell orchestriert:** Norm- und Preset-Tabellen liegen unter `core/data/` bzw. `core/presets/` und werden per CLI abgefragt — niemals komplett in den Kontext geladen.
 3. **Konfigurierbare Autonomie & Tiefe:**
    - `autonomy_profile`: `autonomous` | `balanced` *(Default)* | `strict`
@@ -44,10 +44,10 @@ agy plugin install https://github.com/23parsival23/Agent-CAD-Skill
 Oder als selbstständiges Plug-in-ZIP für den Upload in der UI:
 
 ```bash
-python3 scripts/build_release.py --version v0.2.0 --target antigravity-plugin --out-dir dist
+python3 scripts/build_release.py --version v0.4.0 --target antigravity-plugin --out-dir dist
 ```
 
-Anschließend `dist/agent-cad-skill-antigravity-plugin-v0.2.0.zip` in Antigravity unter **Plug-ins → Installiert → + Erstellen** hochladen. Das Bundle enthält `plugin.json`, alle 7 CAD-Skills **sowie `core/`** (Rechner, Presets, Normdaten, Contracts) als **eine einzige an-/abschaltbare Karte `agent-cad-skill`**, die automatisch über **Antigravity Remote** synchronisiert wird.
+Anschließend `dist/agent-cad-skill-antigravity-plugin-v0.4.0.zip` in Antigravity unter **Plug-ins → Installiert → + Erstellen** hochladen. Das Bundle enthält `plugin.json`, `assets/`, alle 10 CAD-Skills **sowie `core/`** (Rechner, Presets, Normdaten, Contracts) als **eine einzige an-/abschaltbare Karte `agent-cad-skill`**, die automatisch über **Antigravity Remote** synchronisiert wird.
 
 ## Validierung
 

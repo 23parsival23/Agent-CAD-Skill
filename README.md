@@ -7,8 +7,8 @@
 ![Version](https://img.shields.io/badge/release-v0.4.0-blue)
 ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-green)
 ![Standard](https://img.shields.io/badge/standard-agentskills.io-informational)
-![Startup Tokens](https://img.shields.io/badge/startup%20cost-~660%20tokens-brightgreen)
-![Tests](https://img.shields.io/badge/tests-12%2F12%20passing-success)
+![Startup Tokens](https://img.shields.io/badge/startup%20cost-~988%20tokens-brightgreen)
+![Tests](https://img.shields.io/badge/tests-16%2F16%20passing-success)
 ![i18n](https://img.shields.io/badge/SSOT-EN%20%2B%20DE%20mirror-lightgrey)
 
 **English is the authoritative Single Source of Truth (SSOT) for releases and coding-agent adapters.**  
@@ -26,8 +26,8 @@ Instead of loading a monolithic CAD policy or dumping entire norm tables into th
 flowchart TD
     U["User Task (e.g., bracket, shaft, LPBF manifold, drawing audit)"]
 
-    subgraph L0["Layer 0: Startup — Always Loaded (~660 tokens total)"]
-        M["7 Flat Skill Headers: name + description only"]
+    subgraph L0["Layer 0: Startup — Always Loaded (~988 tokens total)"]
+        M["10 Flat Skill Headers: name + description only"]
     end
 
     subgraph L1["Layer 1: Activate ONE Matching SKILL.md (39–60 lines)"]
@@ -38,6 +38,9 @@ flowchart TD
         S5["cad-simulation-fem"]
         S6["cad-cfd-thermal"]
         S7["cad-dfx-manufacturing"]
+        S8["cad-engineering-audit"]
+        S9["cad-engineering-bom"]
+        S10["cad-product-design"]
     end
 
     subgraph L2["Layer 2: On-Demand Deep Dive (Zero Unrelated Context)"]
@@ -58,7 +61,7 @@ flowchart TD
 
     U --> M
     M -->|"Matches task intent"| L1
-    S1 -->|"Routes only when needed"| S2 & S3 & S4 & S5 & S6 & S7
+    S1 -->|"Routes only when needed"| S2 & S3 & S4 & S5 & S6 & S7 & S8 & S9 & S10
     L1 -->|"Need domain rule?"| R
     L1 -->|"Need calculation?"| C
     L1 -->|"Need 1 norm/preset value?"| D
@@ -73,7 +76,7 @@ flowchart TD
 
 | Layer | What Enters Context | Typical Cost |
 | :--- | :--- | :--- |
-| **Layer 0 — Startup** | `name` + `description` of all 7 skills | **~660 tokens total** |
+| **Layer 0 — Startup** | `name` + `description` of all 10 skills | **~988 tokens total** |
 | **Layer 1 — Single `SKILL.md`** | 39–60 lines of workflow + lookup table | **~400–650 tokens** |
 | **Layer 2 — Single `references/*.md`** | Only the active process or machine element | **~300–900 tokens** |
 | **Layer 2 — CLI Query / Script** | Compact JSON (`PASS`/`FAIL` + key numbers) | **~80–250 tokens** |

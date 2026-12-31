@@ -5,6 +5,7 @@
 ## 1. Allgemeine Regeln
 - **Anisotropie:** Lastpfade in der **XY-Ebene** führen (Z-Layerbindung ist schwächer, besonders bei FDM!).
 - **Gewinde:** Kleine Gewinde (`< M6`) nicht dauerhaft drucken — **Messing-Wärmeeinsätze**, Einlegemuttern oder Nachschneiden.
+- **Schraubverbindungen & Kriechen:** Hohe Vorspannkraft nie dauerhaft allein auf Kunststoff — **Metall-Stützhülsen** (*Compression Limiter*), `DIN 9021`, `DIN 2093` (`DIN 127` ist wirkungslos!) und lokaler `100 %`-Infill-Modifier. Keine Standard-Anaerob-Schraubensicherung (z. B. Loctite) auf **`ABS`/`ASA`/`PC`** (Spannungsrisskorrosion → besser `DIN 985`).
 - **Spiel:** Größer als CNC starten (`0,2–0,5 mm` verfahrensabhängig).
 
 ## 2. FDM / FFF

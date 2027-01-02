@@ -1,6 +1,6 @@
 {
   "name": "agent-cad-skill",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Token-lean mechanical CAD engineering skill suite combining German engineering methodology (VDI 2221/2206, FKM, VDI 2230, ISO 281, ISO-GPS 2026) with 10 flat, progressive-disclosure skills and deterministic stdlib calculators. Covers end-to-end part design, DFM, FEA/CFD, full design audits, engineering BOM analysis, and industrial product design (CMF, 17 style presets) with CAD MCP/API backend support. Enforces mandatory Measure-then-Claim verification before reporting any design complete.",
   "license": "MIT OR Apache-2.0",
   "skills": "./.claude/skills"

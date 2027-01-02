@@ -10,6 +10,8 @@ description: >-
 
 # Materials, Mechanics & Machine Elements
 
+*Suite: v0.4.1 · Last updated: 2026-12-27*
+
 Token rule: **open ONLY the single reference matching the element under design.** Query `core/data/*.json` via CLI scripts — never read entire norm tables into context.
 
 ## Workflow

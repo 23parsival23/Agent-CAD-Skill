@@ -9,6 +9,8 @@ description: >-
 
 # Parametrisches CAD (RMS) & Mechatronik-Baugruppen *(Deutsche Spiegelung — SSOT ist Englisch)*
 
+*Suite: v0.4.1 · Zuletzt aktualisiert: 2026-12-27*
+
 Token-Regel: **Öffne NUR die einzelne Referenzdatei für die aktuelle Aufgabe.** MCP-Befehle einmalig beim Start ermitteln.
 
 ## Ablauf

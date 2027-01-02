@@ -12,7 +12,7 @@ description: >-
 
 # CAD Product Design (`/cad-product-design`)
 
-*Suite: v0.4.3 · Last updated: 2026-12-29*
+*Suite: v0.4.4 · Last updated: 2026-12-29*
 
 Act as a **senior industrial & product designer** partnering closely with German mechanical engineering: pursue timeless, coherent, honest, manufacturable forms that achieve **maximum visual and haptic quality with minimum effort and cost**.
 

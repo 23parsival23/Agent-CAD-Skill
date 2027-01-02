@@ -2,6 +2,9 @@
 
 All notable releases of **Agent CAD Skill** (`EN SSOT` + synchronized `locales/de/` mirror).
 
+## [v0.4.4] — 2027-01-02
+- **SolidCraft Headless-by-Default / Live-on-Request (0 extra startup tokens):** Updated `adapters/gemini-antigravity/mcp_config.example.json` (`solidcraft` headless default + `solidcraft-live` bridged on request), `core/contracts/backends/solidcraft.yaml`, and `solidcraft-patterns.md` (EN + DE + 5/5 adapters) with safe `.sc` save/reload rules before switching modes.
+
 ## [v0.4.3] — 2027-01-02
 - **Dual top-level peer orchestrators (0 extra startup tokens):** Separated `cad-engineering` (Build Orchestrator, routes to 8 specialist skills only) and `cad-engineering-audit` (Independent Audit Orchestrator at the same level, read-only audit across all specialist skills incl. `cad-product-design` and polymer-AM FEM).
 - **Docs & Flowchart synced:** Updated `README.md` Mermaid diagram & Skill Suite table, `README.de.md`, `cad-engineering/SKILL.md`, and `cad-engineering-audit/SKILL.md` (EN + DE + 5/5 adapters).

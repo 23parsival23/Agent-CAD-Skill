@@ -8,7 +8,7 @@ description: >-
 
 # Werkstoffe, Mechanik & Maschinenelemente *(Deutsche Spiegelung — SSOT ist Englisch)*
 
-*Suite: v0.4.3 · Zuletzt aktualisiert: 2026-12-27*
+*Suite: v0.4.4 · Zuletzt aktualisiert: 2026-12-27*
 
 Token-Regel: **Öffne NUR die einzelne Referenzdatei zum aktiven Bauteil.** Normdaten per CLI (`lookup_standard.py`) abfragen, nie ganze Tabellen einlesen.
 

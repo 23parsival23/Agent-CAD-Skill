@@ -10,7 +10,7 @@ description: >-
 
 # Parametric CAD Modeling (RMS) & Mechatronic Assemblies
 
-*Suite: v0.4.3 · Last updated: 2027-01-02*
+*Suite: v0.4.4 · Last updated: 2027-01-02*
 
 Token rule: **read ONLY the single reference matching the task or subsystem.** Discover MCP commands once at session start; never assume stale tool names.
 

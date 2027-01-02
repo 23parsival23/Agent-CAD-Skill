@@ -8,7 +8,7 @@ description: >-
 
 # CAD-Engineering-Orchestrator *(Deutsche Spiegelung — SSOT ist Englisch)*
 
-*Suite: v0.4.3 · Zuletzt aktualisiert: 2027-01-02*
+*Suite: v0.4.4 · Zuletzt aktualisiert: 2027-01-02*
 
 Token-Regel: **Lies NUR die einzelne Referenzdatei oder Skriptausgabe, die gerade benötigt wird.** Lade niemals alle Referenzen oder Normtabellen auf einmal in den Kontext.
 

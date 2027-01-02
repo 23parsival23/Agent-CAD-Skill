@@ -30,15 +30,18 @@ flowchart TD
         M["10 Flat Skill Headers: name + description only"]
     end
 
-    subgraph L1["Layer 1: Activate ONE Matching SKILL.md (39–60 lines)"]
-        S1["cad-engineering (End-to-End Orchestrator)"]
+    subgraph ORCH["Layer 1A: Top-Level Peer Orchestrators (Separate!)"]
+        S1["cad-engineering (Build Orchestrator)"]
+        S8["cad-engineering-audit (Independent Audit Orchestrator)"]
+    end
+
+    subgraph L1["Layer 1B: Specialist Peer Skills (39–60 lines each)"]
         S2["cad-materials-mechanics"]
         S3["cad-parametric-rms"]
         S4["cad-drawing-gps"]
         S5["cad-simulation-fem"]
         S6["cad-cfd-thermal"]
         S7["cad-dfx-manufacturing"]
-        S8["cad-engineering-audit"]
         S9["cad-engineering-bom"]
         S10["cad-product-design"]
     end
@@ -60,8 +63,11 @@ flowchart TD
     end
 
     U --> M
-    M -->|"Matches task intent"| L1
-    S1 -->|"Routes only when needed"| S2 & S3 & S4 & S5 & S6 & S7 & S8 & S9 & S10
+    M -->|"Build / design task"| S1
+    M -->|"Independent audit task"| S8
+    M -->|"Narrow single-domain task"| L1
+    S1 -->|"Routes only when needed"| S2 & S3 & S4 & S5 & S6 & S7 & S9 & S10
+    S8 -.->|"Read-only audit across all skills"| S2 & S3 & S4 & S5 & S6 & S7 & S9 & S10
     L1 -->|"Need domain rule?"| R
     L1 -->|"Need calculation?"| C
     L1 -->|"Need 1 norm/preset value?"| D

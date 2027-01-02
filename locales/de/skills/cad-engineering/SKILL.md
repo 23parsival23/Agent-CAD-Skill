@@ -8,7 +8,7 @@ description: >-
 
 # CAD-Engineering-Orchestrator *(Deutsche Spiegelung — SSOT ist Englisch)*
 
-*Suite: v0.4.2 · Zuletzt aktualisiert: 2026-12-27*
+*Suite: v0.4.2 · Zuletzt aktualisiert: 2027-01-02*
 
 Token-Regel: **Lies NUR die einzelne Referenzdatei oder Skriptausgabe, die gerade benötigt wird.** Lade niemals alle Referenzen oder Normtabellen auf einmal in den Kontext.
 
@@ -38,5 +38,18 @@ Token-Regel: **Lies NUR die einzelne Referenzdatei oder Skriptausgabe, die gerad
 | Funktionsstruktur, Morphologie, TRIZ, Bionik, DFMEA (AP), VDI 2225 | [innovation-risk-methods.md](./references/innovation-risk-methods.md) |
 | Autonomie-Modi, `depth_profile`, Circuit Breaker, `CAD_STATE.md` | [autonomy-profiles.md](./references/autonomy-profiles.md) |
 | Measure-then-Claim, Multi-View-/Schnitt-Check, Release-Paket | [verification-visual.md](./references/verification-visual.md) |
+
+## Fach-Skills (bei Bedarf direkt aktivieren)
+
+- Werkstoffe, FKM, Knicken, VDI 2230, Maschinenelemente → `cad-materials-mechanics`
+- RMS-Modellierung, TNP-Hygiene, SolidCraft/MCP, Motoren/Kabelschlepp/Achsen/Gestelle → `cad-parametric-rms`
+- ISO-GPS (2026), Passungen, Toleranzketten, Zeichnungen → `cad-drawing-gps`
+- FEM-Vernetzung/CalculiX/Konvergenz/Singularitäten/Polymer-AM → `cad-simulation-fem`
+- Thermik, ISO 13732-1, Manifolds, Kühlung, OpenFOAM → `cad-cfd-thermal`
+- DFM (Spanen/EDM/AM/Blech/Guss/Schweißen/Oberfläche), DfA, ESPR, Kosten → `cad-dfx-manufacturing`
+- Technische Stückliste (BOM), Make-or-Buy & Quellenrisiken → `cad-engineering-bom`
+- Produktdesign-Review, CMF, 17 Stil-Presets & Bauteilverschmelzung → `cad-product-design`
+
+> **Unabhängiges Audit:** `cad-engineering-audit` ist **kein** Teil des Bau-Ablaufs von `cad-engineering` — es sitzt auf derselben Ebene als eigener, lesender Prüf-Orchestrator (`/cad-engineering-audit`).
 
 > **Haftungshinweis:** Unterstützt Konstruktionsabläufe innerhalb der genannten Normengrenzen; ersetzt **niemals** die verantwortliche Ingenieurfreigabe sicherheitskritischer Produkte.

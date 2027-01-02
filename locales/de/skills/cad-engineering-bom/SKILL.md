@@ -9,7 +9,7 @@ description: >-
 
 # CAD-Engineering-BOM, Kosten- & Quellenanalyse (`/cad-engineering-bom`) *(Deutsche Spiegelung — SSOT ist Englisch)*
 
-*Suite: v0.4.1 · Zuletzt aktualisiert: 2026-12-27*
+*Suite: v0.4.2 · Zuletzt aktualisiert: 2026-12-27*
 
 Token-Regel: **Nutze `build_bom.py` für die Zusammenrechnung und öffne `bom-cost-sourcing.md` nur bei Bedarf.** Reine Ingenieursbegriffe nutzen (kein PDM/PLM-Nummernsystem).
 

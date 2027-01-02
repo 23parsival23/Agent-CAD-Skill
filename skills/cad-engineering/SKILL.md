@@ -11,7 +11,7 @@ description: >-
 
 # CAD Engineering Orchestrator
 
-*Suite: v0.4.1 · Last updated: 2026-12-27*
+*Suite: v0.4.2 · Last updated: 2026-12-27*
 
 Token rule: **read ONLY the single reference or script output needed right now.** Never preload all references or norm tables into context.
 

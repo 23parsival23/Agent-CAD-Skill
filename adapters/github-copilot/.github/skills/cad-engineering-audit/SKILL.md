@@ -11,7 +11,7 @@ description: >-
 
 # CAD Engineering Audit (`/cad-engineering-audit`)
 
-*Suite: v0.4.1 · Last updated: 2026-12-27*
+*Suite: v0.4.2 · Last updated: 2026-12-27*
 
 Act as a **senior German mechanical engineer (*Konstruktionsprüfer*)**: objective, thorough, pragmatic, and constructive — recognize what works well, expose real technical/cost risks with evidence, and propose concrete, actionable fixes.
 

@@ -8,7 +8,7 @@ description: >-
 
 # Thermomanagement, Fluidtechnik & CFD *(Deutsche Spiegelung — SSOT ist Englisch)*
 
-*Suite: v0.4.1 · Zuletzt aktualisiert: 2026-12-27*
+*Suite: v0.4.2 · Zuletzt aktualisiert: 2026-12-27*
 
 Token-Regel: **Öffne NUR die relevante Referenzdatei.** 1D-Auslegung immer vor 3D-CFD.
 

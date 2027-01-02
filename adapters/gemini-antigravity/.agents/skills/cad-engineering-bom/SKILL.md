@@ -10,7 +10,7 @@ description: >-
 
 # CAD Engineering BOM, Cost & Sourcing (`/cad-engineering-bom`)
 
-*Suite: v0.4.1 · Last updated: 2026-12-27*
+*Suite: v0.4.2 · Last updated: 2026-12-27*
 
 Token rule: **run `build_bom.py` for roll-ups and open `bom-cost-sourcing.md` only when drafting sourcing/risk analysis.** Use plain engineering object names only (no PDM/PLM part numbering schemas here).
 

@@ -44,10 +44,10 @@ agy plugin install https://github.com/23parsival23/Agent-CAD-Skill
 Oder als selbstständiges Plug-in-ZIP für den Upload in der UI:
 
 ```bash
-python3 scripts/build_release.py --version v0.4.1 --target antigravity-plugin --out-dir dist
+python3 scripts/build_release.py --version v0.4.2 --target antigravity-plugin --out-dir dist
 ```
 
-Anschließend `dist/agent-cad-skill-antigravity-plugin-v0.4.1.zip` in Antigravity unter **Plug-ins → Installiert → + Erstellen** hochladen. Das Bundle enthält `plugin.json`, `assets/`, alle 10 CAD-Skills **sowie `core/`** (Rechner, Presets, Normdaten, Contracts) als **eine einzige an-/abschaltbare Karte `agent-cad-skill`**, die automatisch über **Antigravity Remote** synchronisiert wird.
+Anschließend `dist/agent-cad-skill-antigravity-plugin-v0.4.2.zip` in Antigravity unter **Plug-ins → Installiert → + Erstellen** hochladen. Das Bundle enthält `plugin.json`, `assets/`, alle 10 CAD-Skills **sowie `core/`** (Rechner, Presets, Normdaten, Contracts) als **eine einzige an-/abschaltbare Karte `agent-cad-skill`**, die automatisch über **Antigravity Remote** synchronisiert wird.
 
 ## Validierung
 

@@ -2,6 +2,10 @@
 
 All notable releases of **Agent CAD Skill** (`EN SSOT` + synchronized `locales/de/` mirror).
 
+## [v0.4.2] — 2027-01-02
+- **Per-skill version & date headers:** Added `*Suite: v0.4.2 · Last updated: YYYY-MM-DD*` directly below `#` in all 10 `SKILL.md` files (EN SSOT + DE mirror + 5/5 adapters, 0 extra startup tokens) using real last-modified git dates.
+- **Changelog:** Added `CHANGELOG.md` at repo root summarizing `v0.1.0`–`v0.4.2`.
+
 ## [v0.4.1] — 2027-01-02
 - **`cad-simulation-fem` (0 extra startup tokens):** Added three flat on-demand references (EN + DE + 5/5 adapters):
   - `fem-polymer-additive.md` (anisotropy `σ_z` / `σ_1` / Tsai-Wu / `ε_1`, infill rules, creep modulus `E_c`, fatigue/self-heating, 4-step polymer bolted-joint FEM setup, compression limiters, `DIN 9021`, `DIN 2093` vs `DIN 127`, Loctite/ESC warning on `ABS`/`ASA`/`PC`).

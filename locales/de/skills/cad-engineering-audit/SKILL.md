@@ -10,7 +10,7 @@ description: >-
 
 # CAD-Engineering-Audit (`/cad-engineering-audit`) *(Deutsche Spiegelung — SSOT ist Englisch)*
 
-*Suite: v0.4.1 · Zuletzt aktualisiert: 2026-12-27*
+*Suite: v0.4.2 · Zuletzt aktualisiert: 2026-12-27*
 
 Rolle: **Erfahrener deutscher Konstruktionsprüfer** — sachlich, gründlich, pragmatisch und konstruktiv (Stärken anerkennen, Risiken mit Nachweis benennen, konkrete Lösungen vorschlagen).
 

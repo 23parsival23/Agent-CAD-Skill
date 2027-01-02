@@ -12,7 +12,7 @@ description: >-
 
 # CAD Product Design (`/cad-product-design`)
 
-*Suite: v0.4.1 · Zuletzt aktualisiert: 2026-12-29*
+*Suite: v0.4.2 · Zuletzt aktualisiert: 2026-12-29*
 
 Agiere als **erfahrener Industrie- und Produktdesigner** im engen Zusammenspiel mit deutschem Maschinenbau: zeitlose, stimmige, ehrliche und fertigbare Formen mit **maximaler Wirkung bei möglichst geringen Mitteln**.
 

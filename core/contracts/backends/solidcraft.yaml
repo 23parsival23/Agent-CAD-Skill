@@ -2,6 +2,8 @@ backend: solidcraft
 priority: primary_reference
 status: pre_1_0_active
 mcp_transport: [stdio, bridged, headless, streamable_http]
+default_mode: headless
+live_profile: solidcraft-live
 cli_flags:
   strict_params: "--param-check strict"
   sandbox_path: "--allow-path <project_dir>"

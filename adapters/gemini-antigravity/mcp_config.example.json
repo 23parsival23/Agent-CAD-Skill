@@ -2,7 +2,27 @@
   "mcpServers": {
     "solidcraft": {
       "command": "solidcraft-cli",
-      "args": ["mcp", "--param-check", "strict", "--allow-path", "<PROJECT_DIR>"]
+      "args": [
+        "mcp",
+        "--headless",
+        "--structured",
+        "--param-check",
+        "strict",
+        "--allow-path",
+        "<PROJECT_DIR>"
+      ]
+    },
+    "solidcraft-live": {
+      "command": "solidcraft-cli",
+      "args": [
+        "mcp",
+        "--connect",
+        "127.0.0.1:7878",
+        "--param-check",
+        "strict",
+        "--allow-path",
+        "<PROJECT_DIR>"
+      ]
     }
   }
 }

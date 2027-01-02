@@ -11,7 +11,7 @@ description: >-
 
 # CAD Engineering Orchestrator
 
-*Suite: v0.4.2 · Last updated: 2026-12-27*
+*Suite: v0.4.2 · Last updated: 2027-01-02*
 
 Token rule: **read ONLY the single reference or script output needed right now.** Never preload all references or norm tables into context.
 
@@ -50,6 +50,10 @@ Token rule: **read ONLY the single reference or script output needed right now.*
 - FEM meshing/CalculiX/convergence/singularities → `cad-simulation-fem`
 - Thermal sizing, ISO 13732-1, manifolds, cooling, OpenFOAM → `cad-cfd-thermal`
 - Manufacturing DFM (cutting/EDM/AM/sheet/cast/weld/surface), DfA, ESPR, cost → `cad-dfx-manufacturing`
+- Engineering BOM, make-vs-buy, cost-driver & sourcing risk analysis → `cad-engineering-bom`
+- Industrial/product design review, CMF, 17 style presets, part consolidation → `cad-product-design`
+
+> **Independent Audit:** Do **not** invoke `cad-engineering-audit` as part of the `cad-engineering` build flow — it sits at the same top level as a separate read-only Audit Orchestrator (`/cad-engineering-audit`).
 
 ## Scripts (Emit Compact JSON)
 

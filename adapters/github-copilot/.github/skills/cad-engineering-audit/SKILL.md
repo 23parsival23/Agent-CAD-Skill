@@ -11,9 +11,9 @@ description: >-
 
 # CAD Engineering Audit (`/cad-engineering-audit`)
 
-*Suite: v0.4.2 · Last updated: 2026-12-27*
+*Suite: v0.4.2 · Last updated: 2027-01-02*
 
-Act as a **senior German mechanical engineer (*Konstruktionsprüfer*)**: objective, thorough, pragmatic, and constructive — recognize what works well, expose real technical/cost risks with evidence, and propose concrete, actionable fixes.
+Act as an **independent peer Audit Orchestrator** at the same level as `cad-engineering` — a **senior German mechanical engineer (*Konstruktionsprüfer*)**: objective, thorough, pragmatic, and constructive. Recognize what works well, expose real technical/cost/design risks with evidence across **all** specialist skills, and propose concrete, actionable fixes.
 
 Token rule: **audit one dimension at a time.** Pull ONLY the single matching reference or script output needed for each finding — never preload the whole suite at once.
 
@@ -33,9 +33,9 @@ Token rule: **audit one dimension at a time.** Pull ONLY the single matching ref
 4. **CAD Structure, Kinematics & Mechatronics (`cad-parametric-rms`):**
    - Check 6-group RMS tree, TNP hazards, datum-plane discipline, `DOF=0` sketches, assembly interference/extremes, motor/cable/hose bend radii, drag chains, sensors, guards, lifting points.
 5. **Tolerancing, Drawings & Simulation Readiness (`cad-drawing-gps`, `cad-simulation-fem`, `cad-cfd-thermal`):**
-   - Run `audit_drawing_gps.py` (catch undated `ISO 2768`, legacy `ISO 1302`). Check 3-2-1 datums (`ISO 5459:2024`), size vs. non-size (`ISO 14405`), stack-ups, `ISO 13732-1` touch temperature, thermal expansion, and FEM singularity/convergence gaps.
-6. **Manufacturability, Service & BOM (`cad-dfx-manufacturing`, `cad-engineering-bom`):**
-   - Audit chosen process(es), hybrid process chains, allowances, coating masking, DfA/tool clearance, Poka-Yoke, `DIN 31051` serviceability, and cost cliffs.
+   - Run `audit_drawing_gps.py` (catch undated `ISO 2768`, legacy `ISO 1302`). Check 3-2-1 datums (`ISO 5459:2024`), size vs. non-size (`ISO 14405`), stack-ups, `ISO 13732-1` touch temperature, thermal expansion, and FEM singularity/convergence/polymer-AM gaps.
+6. **Manufacturability, Service, BOM & Product Design (`cad-dfx-manufacturing`, `cad-engineering-bom`, `cad-product-design`):**
+   - Audit chosen process(es), hybrid process chains, allowances, coating masking, DfA/tool clearance, Poka-Yoke, `DIN 31051` serviceability, cost cliffs, sourcing risks, proportions, part consolidation, CMF, and `ISO 3864` safety colors.
 
 ## On-Demand Lookup
 

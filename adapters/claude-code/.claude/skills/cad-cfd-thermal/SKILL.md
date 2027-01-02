@@ -10,6 +10,8 @@ description: >-
 
 # Thermal Management, Fluid Design & CFD
 
+*Suite: v0.4.1 · Last updated: 2026-12-27*
+
 Token rule: **open ONLY the single reference needed for the active thermal/fluid problem.** Run 1D checks before touching 3D CFD.
 
 ## Workflow

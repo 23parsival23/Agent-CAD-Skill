@@ -9,6 +9,8 @@ description: >-
 
 # Technical Drawings, Tolerancing & ISO-GPS (2026)
 
+*Suite: v0.4.1 · Last updated: 2026-12-27*
+
 Token rule: **open ONLY the single reference needed for the active callout or tolerance problem.** Never load full tolerance JSON files into context — run the Python calculators.
 
 ## Workflow

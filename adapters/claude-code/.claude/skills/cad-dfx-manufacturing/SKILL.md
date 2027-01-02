@@ -11,7 +11,7 @@ description: >-
 
 # DfX & Manufacturing Process Engineering
 
-*Suite: v0.4.2 · Last updated: 2027-01-02*
+*Suite: v0.4.3 · Last updated: 2027-01-02*
 
 Token rule: **open ONLY the DFM reference(s) matching the selected process(es).** Never load unrelated process docs. Query `core/presets/manufacturing/*.yaml` via `lookup_preset.py`.
 

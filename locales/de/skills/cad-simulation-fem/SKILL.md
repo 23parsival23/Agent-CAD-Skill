@@ -8,7 +8,7 @@ description: >-
 
 # Strukturmechanische Simulation (FEM) *(Deutsche Spiegelung — SSOT ist Englisch)*
 
-*Suite: v0.4.2 · Zuletzt aktualisiert: 2027-01-02*
+*Suite: v0.4.3 · Zuletzt aktualisiert: 2027-01-02*
 
 Token-Regel: **Öffne NUR die relevante Referenzdatei.** Solver-Logs nie komplett in den Kontext dumpen.
 

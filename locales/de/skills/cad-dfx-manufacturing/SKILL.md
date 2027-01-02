@@ -9,7 +9,7 @@ description: >-
 
 # DfX & Fertigungsgerechtes Konstruieren *(Deutsche Spiegelung — SSOT ist Englisch)*
 
-*Suite: v0.4.2 · Zuletzt aktualisiert: 2027-01-02*
+*Suite: v0.4.3 · Zuletzt aktualisiert: 2027-01-02*
 
 Token-Regel: **Öffne NUR die DFM-Referenz(en) des aktiven Fertigungsverfahrens.** Presets gezielt über `lookup_preset.py` abfragen.
 

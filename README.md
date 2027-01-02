@@ -4,7 +4,7 @@
 
 # Agent CAD Skill
 
-![Version](https://img.shields.io/badge/release-v0.4.2-blue)
+![Version](https://img.shields.io/badge/release-v0.4.3-blue)
 ![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-green)
 ![Standard](https://img.shields.io/badge/standard-agentskills.io-informational)
 ![Startup Tokens](https://img.shields.io/badge/startup%20cost-~988%20tokens-brightgreen)
@@ -119,14 +119,14 @@ flowchart TD
 
 | Skill | Lines | Startup Est. | Responsibility |
 | :--- | :---: | :---: | :--- |
-| [`cad-engineering`](./skills/cad-engineering/SKILL.md) | 60 | ~112 tok | Orchestrator: VDI 2221/2206 Gates 0–4, autonomy, `CAD_STATE.md`, final verification, release package |
+| [`cad-engineering`](./skills/cad-engineering/SKILL.md) | 66 | ~112 tok | **Build Orchestrator:** VDI 2221/2206 Gates 0–4, autonomy, `CAD_STATE.md`, final verification, release package (excludes audit orchestrator) |
 | [`cad-materials-mechanics`](./skills/cad-materials-mechanics/SKILL.md) | 45 | ~90 tok | DIN EN materials, FKM, buckling, VDI 2230 bolts, power transmission, seals/IP, springs/flexures, linear axes |
 | [`cad-parametric-rms`](./skills/cad-parametric-rms/SKILL.md) | 45 | ~94 tok | 6-group RMS, TNP prevention, SolidCraft MCP, motors/actuators, drag chains/hoses, sensors/guards/frames |
 | [`cad-drawing-gps`](./skills/cad-drawing-gps/SKILL.md) | 42 | ~80 tok | ISO-GPS 2026 (`ISO 2768:2026`, `ISO 22081`, `DIN 2769`, `ISO 14405-1:2026`, `ISO 21920`), fits, stack-ups |
-| [`cad-simulation-fem`](./skills/cad-simulation-fem/SKILL.md) | 40 | ~95 tok | Defeaturing, Gmsh/CalculiX workflow, convergence & singularity triage, hand-calc check (`context: fork`-ready) |
+| [`cad-simulation-fem`](./skills/cad-simulation-fem/SKILL.md) | 45 | ~95 tok | Defeaturing, Gmsh/CalculiX, convergence/singularities, polymer/AM FEM, dynamics/damping & post-processing (`context: fork`-ready) |
 | [`cad-cfd-thermal`](./skills/cad-cfd-thermal/SKILL.md) | 39 | ~87 tok | VDI Heat Atlas 1D sizing, ISO 13732-1 touch temp, manifolds, cooling, OpenFOAM/foamlib (`context: fork`-ready) |
 | [`cad-dfx-manufacturing`](./skills/cad-dfx-manufacturing/SKILL.md) | 50 | ~102 tok | Detailed DFM (defined/undefined cutting, EDM, polymer & metal AM, sheet metal, casting, molding, welding, surface/heat treat, process chains, wood/ECAD) + DfA/ESPR/cost |
-| [`cad-engineering-audit`](./skills/cad-engineering-audit/SKILL.md) | 54 | ~110 tok | Full 6-pass read-only audit across all peer skills with constructive senior German engineer feedback (`/cad-engineering-audit`) |
+| [`cad-engineering-audit`](./skills/cad-engineering-audit/SKILL.md) | 56 | ~110 tok | **Independent Audit Orchestrator** (peer level to `cad-engineering`): 6-pass read-only audit across all specialist skills incl. `cad-product-design` (`/cad-engineering-audit`) |
 | [`cad-engineering-bom`](./skills/cad-engineering-bom/SKILL.md) | 41 | ~89 tok | Detailed engineering BOM, make-vs-buy, cost-driver & sourcing risk analysis without invented prices (`/cad-engineering-bom`) |
 | [`cad-product-design`](./skills/cad-product-design/SKILL.md) | 53 | ~129 tok | Industrial/product design review, 17 style presets, CMF (VDI 3400, ISO 3864), part consolidation & A/B/C options (`/cad-product-design`) |
 

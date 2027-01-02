@@ -10,7 +10,7 @@ description: >-
 
 # Structural Simulation (FEM / FEA)
 
-*Suite: v0.4.2 · Last updated: 2027-01-02*
+*Suite: v0.4.3 · Last updated: 2027-01-02*
 
 Token rule: **open ONLY the single reference needed for the current step.** Never dump solver logs or mesh files into context — parse compact JSON summaries.
 

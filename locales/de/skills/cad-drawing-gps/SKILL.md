@@ -8,7 +8,7 @@ description: >-
 
 # Technisches Zeichnen, Toleranzen & ISO-GPS (2026) *(Deutsche Spiegelung — SSOT ist Englisch)*
 
-*Suite: v0.4.2 · Zuletzt aktualisiert: 2026-12-27*
+*Suite: v0.4.3 · Zuletzt aktualisiert: 2026-12-27*
 
 Token-Regel: **Öffne NUR die relevante Referenzdatei.** Toleranztabellen per Python-Skript abfragen.
 

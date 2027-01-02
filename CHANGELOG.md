@@ -2,6 +2,10 @@
 
 All notable releases of **Agent CAD Skill** (`EN SSOT` + synchronized `locales/de/` mirror).
 
+## [v0.4.3] — 2027-01-02
+- **Dual top-level peer orchestrators (0 extra startup tokens):** Separated `cad-engineering` (Build Orchestrator, routes to 8 specialist skills only) and `cad-engineering-audit` (Independent Audit Orchestrator at the same level, read-only audit across all specialist skills incl. `cad-product-design` and polymer-AM FEM).
+- **Docs & Flowchart synced:** Updated `README.md` Mermaid diagram & Skill Suite table, `README.de.md`, `cad-engineering/SKILL.md`, and `cad-engineering-audit/SKILL.md` (EN + DE + 5/5 adapters).
+
 ## [v0.4.2] — 2027-01-02
 - **Per-skill version & date headers:** Added `*Suite: v0.4.2 · Last updated: YYYY-MM-DD*` directly below `#` in all 10 `SKILL.md` files (EN SSOT + DE mirror + 5/5 adapters, 0 extra startup tokens) using real last-modified git dates.
 - **Changelog:** Added `CHANGELOG.md` at repo root summarizing `v0.1.0`–`v0.4.2`.

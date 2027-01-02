@@ -28,6 +28,9 @@ Token rule: **open ONLY the single reference needed for the current step.** Neve
 | Defeaturing rules, Gmsh meshing quality, contacts, bolt pretension | [fem-preprocessing-meshing.md](./references/fem-preprocessing-meshing.md) |
 | Convergence gate (`< 5%`), singularity triage, reaction equilibrium, hand-calc comparison | [fem-validation-singularities.md](./references/fem-validation-singularities.md) |
 | CalculiX 2.24, Code_Aster, Elmer FEM, FEniCSx, Bosch pyLife fatigue mapping | [solver-backends-fem.md](./references/solver-backends-fem.md) |
+| 3D-printed/polymer FEM: anisotropy (`σ_z`/`σ_1`/Tsai-Wu/`ε_1`), creep `E_c`, fatigue, plastic bolts | [fem-polymer-additive.md](./references/fem-polymer-additive.md) |
+| Dynamic FEM: modal, pre-stressed, FRF/PSD, implicit/explicit CFL trap, real polymer damping `ζ` | [fem-dynamics-vibration.md](./references/fem-dynamics-vibration.md) |
+| Post-processing plots, von Mises vs. principal, 4 golden plot rules, 7-section report | [fem-postprocessing-report.md](./references/fem-postprocessing-report.md) |
 
 ## Scripts
 

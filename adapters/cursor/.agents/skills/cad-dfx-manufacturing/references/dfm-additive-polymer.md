@@ -7,6 +7,7 @@
 - **Anisotropy:** Design load paths **in the XY plane** — Z-axis interlayer strength is markedly weaker (especially FDM!). Never pull snaps, cantilevered hooks, or thin bosses in pure Z-tension.
 - **No blanket metal tolerances:** Account for shrinkage, warping, stair-stepping, and post-curing/dyeing.
 - **Threads:** Avoid tiny printed threads (`< M6`) for repeated assembly — use **brass heat-set inserts** (FDM), captive nuts, or tapped thick bosses!
+- **Bolted joints & creep:** Never carry sustained high bolt preload on bare polymer alone — use **metal compression limiters** (gold standard), `DIN 9021` washers, `DIN 2093` disc springs (`DIN 127` split rings are ineffective!), and local `100%` infill modifiers. Avoid standard anaerobic threadlockers (e.g., Loctite) on **`ABS`/`ASA`/`PC`** (environmental stress cracking — use `DIN 985` or plastic-safe grades).
 - **Clearances for moving/mating parts:** Start wider than CNC (`0.2–0.5 mm` depending on process); test-print coupon fits for critical enclosures.
 
 ## 2. FDM / FFF (Filament Extrusion)

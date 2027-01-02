@@ -26,3 +26,6 @@ Token-Regel: **Öffne NUR die relevante Referenzdatei.** Solver-Logs nie komplet
 | Defeaturing, Gmsh-Netzregeln, Kontakte, Schraubenvorspannung | [fem-preprocessing-meshing.md](./references/fem-preprocessing-meshing.md) |
 | Netzkonvergenz, Singularitäten, Gleichgewicht, Handrechnungs-Abgleich | [fem-validation-singularities.md](./references/fem-validation-singularities.md) |
 | CalculiX 2.24, Code_Aster, Elmer FEM, FEniCSx, Bosch pyLife | [solver-backends-fem.md](./references/solver-backends-fem.md) |
+| 3D-Druck-/Kunststoff-FEM: Anisotropie (`σ_z`/`σ_1`/Tsai-Wu/`ε_1`), Kriechen `E_c`, Ermüdung, Schrauben | [fem-polymer-additive.md](./references/fem-polymer-additive.md) |
+| Dynamische FEM: Modal, Pre-Stressed, FRF/PSD, Implizit/Explizit (CFL), reale Dämpfung `ζ` | [fem-dynamics-vibration.md](./references/fem-dynamics-vibration.md) |
+| Post-Processing, Von-Mises vs. Hauptspannungen, 4 goldene Plot-Regeln, 7-Punkte-Kurznachweis | [fem-postprocessing-report.md](./references/fem-postprocessing-report.md) |
